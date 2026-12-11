@@ -1,0 +1,1802 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="小白百宝箱的开源四六级训练工具，包含原创示例与静态题库格式。">
+  <title>四六级真题训练系统</title>
+  <link rel="stylesheet" href="assets/tailwind.css">
+  <style>
+    body {
+      font-family: 'Noto Sans SC', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    .clause-item {
+      transition: all 0.2s ease;
+      border-left: 4px solid transparent;
+    }
+    .clause-active {
+      background-color: #eff6ff;
+      border-left: 4px solid #2563eb;
+      box-shadow: 0 2px 8px -2px rgba(37, 99, 235, 0.15);
+    }
+    .clause-done {
+      color: #64748b;
+    }
+    /* Night Mode (Dark Theme) matching 书记员听打训练系统 */
+    body.dark-theme {
+      background-color: #0b1120;
+      color: #e2e8f0;
+    }
+    body.dark-theme .bg-white {
+      background-color: #1e293b !important;
+      color: #f1f5f9 !important;
+    }
+    body.dark-theme .bg-slate-50,
+    body.dark-theme .bg-slate-50\/80,
+    body.dark-theme .bg-slate-100 {
+      background-color: #0f172a !important;
+      color: #cbd5e1 !important;
+    }
+    body.dark-theme .border-slate-200,
+    body.dark-theme .border-slate-300,
+    body.dark-theme .border-slate-100 {
+      border-color: #334155 !important;
+    }
+    body.dark-theme .text-slate-900,
+    body.dark-theme .text-slate-800,
+    body.dark-theme .text-slate-700 {
+      color: #f1f5f9 !important;
+    }
+    body.dark-theme .text-slate-600,
+    body.dark-theme .text-slate-500 {
+      color: #94a3b8 !important;
+    }
+    body.dark-theme select,
+    body.dark-theme input[type="text"],
+    body.dark-theme textarea {
+      background-color: #0f172a !important;
+      color: #f8fafc !important;
+      border-color: #475569 !important;
+    }
+    body.dark-theme .clause-active {
+      background-color: #1e3a8a !important;
+      border-left: 4px solid #60a5fa !important;
+    }
+    body.dark-theme .option-card:hover {
+      background-color: #334155 !important;
+    }
+    body.dark-theme .option-selected {
+      background-color: #1e3a8a !important;
+      border-color: #3b82f6 !important;
+    }
+    body.dark-theme .bg-blue-50 {
+      background-color: rgba(30, 58, 138, 0.35) !important;
+    }
+    body.dark-theme .bg-emerald-50 {
+      background-color: rgba(6, 78, 59, 0.35) !important;
+    }
+    body.dark-theme .bg-rose-50 {
+      background-color: rgba(136, 19, 55, 0.35) !important;
+    }
+    body.dark-theme .bg-amber-50 {
+      background-color: rgba(120, 53, 15, 0.35) !important;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    body.dark-theme ::-webkit-scrollbar-track {
+      background: #0f172a;
+    }
+    body.dark-theme ::-webkit-scrollbar-thumb {
+      background: #475569;
+    }
+    @keyframes pulse-bar {
+      0%, 100% { transform: scaleY(0.35); }
+      50% { transform: scaleY(1); }
+    }
+    .wave-bar {
+      animation: pulse-bar 0.9s ease-in-out infinite;
+      transform-origin: bottom;
+    }
+    .wave-paused .wave-bar {
+      animation: none;
+      transform: scaleY(0.35);
+    }
+    .option-card {
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .option-selected {
+      background-color: #eff6ff;
+      border-color: #2563eb !important;
+    }
+    .option-correct {
+      background-color: #ecfdf5 !important;
+      border-color: #10b981 !important;
+    }
+    .option-wrong {
+      background-color: #fff1f2 !important;
+      border-color: #f43f5e !important;
+    }
+    .english-text {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", Roboto, sans-serif;
+      line-height: 1.78;
+    }
+    input[type="range"] {
+      accent-color: #2563eb;
+    }
+    html {
+      scroll-padding-top: calc(var(--cet-header-height, 0px) + var(--cet-audio-height, 0px) + 12px);
+    }
+    #mainHeader {
+      transition: transform 180ms ease;
+    }
+    #mainHeader.is-scrolled-away {
+      transform: translateY(-100%);
+      pointer-events: none;
+    }
+    #audioBarWrap {
+      top: var(--cet-header-height, 0px);
+      transition: top 180ms ease;
+    }
+    #listeningTranscript {
+      position: relative;
+      max-height: min(31vh, 16rem);
+      overflow-y: auto;
+      overscroll-behavior-y: contain;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #mainHeader, #audioBarWrap { transition: none; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900 pb-20">
+
+  <!-- Top Navigation Header (书记员听打训练系统风格) -->
+  <header id="mainHeader" class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+        <div class="flex shrink-0 items-center gap-2.5">
+          <div class="h-9 shrink-0 rounded-lg bg-blue-600 px-2 flex items-center justify-center font-bold text-sm tracking-tight shadow-sm">CET4·6</div>
+          <div>
+            <h1 class="text-base sm:text-lg font-bold tracking-tight whitespace-nowrap">四六级真题训练系统</h1>
+            <p class="hidden sm:block text-xs text-slate-400">全真听力 · 阅读精练 · 划词查词 · 生词本</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <select id="levelSelect" aria-label="考试级别" disabled class="px-2 py-1 text-xs font-medium rounded-md bg-slate-800 text-blue-200 border border-slate-700"><option value="cet4">四级</option><option value="cet6">六级</option></select>
+          <select disabled id="paperSelect" aria-label="切换试卷" class="px-2.5 py-1 text-xs font-medium rounded-md bg-slate-800 text-blue-200 border border-slate-700 hover:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500 cursor-pointer"><option value="">加载题库中...</option></select>
+        </div>
+      </div>
+
+      <div class="flex items-center flex-wrap gap-2">
+        <!-- Mode Switcher -->
+        <div class="inline-flex rounded-lg bg-slate-800 p-1 border border-slate-700" role="group">
+          <button id="btnModePractice" type="button" class="px-3 py-1.5 text-xs sm:text-sm font-medium rounded-md transition-all bg-blue-600 text-white shadow">
+            日常练习
+          </button>
+          <button id="btnModeExam" type="button" class="px-3 py-1.5 text-xs sm:text-sm font-medium rounded-md transition-all text-slate-300 hover:text-white">
+            模拟考试
+          </button>
+        </div>
+
+        <div id="viewSwitcher" class="inline-flex shrink-0 rounded-lg bg-slate-800 p-1 border border-slate-700" role="group" aria-label="试卷显示方式">
+          <button id="btnViewStep" type="button" aria-pressed="true" class="px-2.5 py-1.5 text-xs sm:text-sm font-medium whitespace-nowrap rounded-md bg-blue-600 text-white">分块</button>
+          <button id="btnViewLong" type="button" aria-pressed="false" class="px-2.5 py-1.5 text-xs sm:text-sm font-medium whitespace-nowrap rounded-md text-slate-300 hover:text-white hover:bg-slate-700">长页面</button>
+        </div>
+
+        <!-- Timer pill (visible in Exam Mode) -->
+        <div id="examTimerBadge" class="hidden items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-950/80 border border-rose-700 text-rose-200 text-xs sm:text-sm font-mono font-semibold">
+          <span>⏱</span>
+          <span id="examTimerText">125:00</span>
+        </div>
+
+        <!-- Vocab Book -->
+        <button id="btnOpenVocab" type="button" class="px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 transition flex items-center gap-1.5">
+          <span>★</span>
+          <span>生词本</span>
+          <span id="vocabCountBadge" class="px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-200 text-xs font-semibold">0</span>
+        </button>
+
+
+        <!-- Settings -->
+        <button id="btnOpenSettings" type="button" class="px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition flex items-center gap-1.5">
+          <span>⚙</span>
+          <span class="hidden sm:inline">设置</span>
+        </button>
+
+        <!-- Night Mode -->
+        <button id="btnToggleTheme" type="button" class="px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 transition flex items-center gap-1.5">
+          <span id="themeIconSpan">🌙</span>
+          <span id="themeTextSpan" class="hidden sm:inline">夜间模式</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Section navigation -->
+    <div class="bg-slate-800/90 border-t border-slate-700/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex items-center overflow-x-auto">
+        <div id="stepTabs" class="flex items-center gap-1.5 flex-nowrap shrink-0"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky Audio Player Bar (shown on Listening sections or Long Page) -->
+  <div id="audioBarWrap" class="hidden sticky z-20 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center gap-3">
+      <div class="flex items-center gap-2">
+        <button id="btnPlayPause" type="button" class="w-9 h-9 rounded-lg bg-blue-600 hover:bg-blue-700 text-white flex items-center justify-center shadow-sm transition font-bold text-sm disabled:opacity-40 disabled:cursor-not-allowed" title="播放 / 暂停" aria-label="播放听力">
+          ▶
+        </button>
+        <button id="btnSeekBack" type="button" class="px-2 py-1.5 text-xs font-medium rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200">-5s</button>
+        <button id="btnSeekFwd" type="button" class="px-2 py-1.5 text-xs font-medium rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200">+5s</button>
+      </div>
+
+      <!-- Wave Indicator -->
+      <div id="audioWave" class="wave-paused hidden sm:flex items-end gap-0.5 h-5 px-1">
+        <span class="wave-bar w-1 h-4 bg-blue-500 rounded-full" style="animation-delay:0s"></span>
+        <span class="wave-bar w-1 h-5 bg-indigo-500 rounded-full" style="animation-delay:0.2s"></span>
+        <span class="wave-bar w-1 h-3 bg-blue-500 rounded-full" style="animation-delay:0.4s"></span>
+        <span class="wave-bar w-1 h-4 bg-indigo-500 rounded-full" style="animation-delay:0.15s"></span>
+      </div>
+
+      <!-- Progress -->
+      <div class="flex-1 min-w-[180px] flex items-center gap-2.5">
+        <span id="audioCurTime" class="text-xs font-mono text-slate-600 w-10 text-right">00:00</span>
+        <input id="audioProgress" type="range" min="0" max="1264" value="0" step="0.5" aria-label="听力进度" class="flex-1 h-1.5 cursor-pointer" />
+        <span id="audioDurTime" class="text-xs font-mono text-slate-500 w-10">21:04</span>
+      </div>
+
+      <!-- Speed & Transcript toggle -->
+      <div class="flex items-center gap-2">
+        <select id="audioSpeed" class="text-xs font-medium px-2 py-1.5 rounded-md border border-slate-200 bg-slate-50 text-slate-700">
+          <option value="0.75">0.75x</option>
+          <option value="1" selected>1.0x</option>
+          <option value="1.25">1.25x</option>
+          <option value="1.5">1.5x</option>
+        </select>
+        <button id="btnToggleTranscript" type="button" aria-controls="listeningTranscript" aria-expanded="false" class="px-3 py-1.5 text-xs font-medium rounded-md bg-indigo-600 hover:bg-indigo-700 text-white transition">
+          听力原文
+        </button>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div id="listeningTranscript" class="hidden mb-2 rounded-lg bg-white border border-slate-200 divide-y divide-slate-100" role="region" aria-label="听力原文"></div>
+    </div>
+    <p id="audioSourceNote" class="hidden max-w-7xl mx-auto px-4 sm:px-6 pb-2 text-xs text-slate-600">本套暂未配置录音。可在设置中导入自己的音频。</p>
+    <audio id="cetAudio" preload="metadata"></audio>
+  </div>
+
+  <!-- Main Workspace Container -->
+  <main id="mainContent" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6"></main>
+
+  <!-- Fixed Bottom Answer Sheet Bar -->
+  <div class="fixed bottom-0 inset-x-0 z-30 bg-white border-t border-slate-200 shadow-lg">
+    <div id="answerSheetDrawer" class="hidden max-w-7xl mx-auto px-4 sm:px-6 py-4 border-b border-slate-200 max-h-64 overflow-y-auto bg-slate-50">
+      <div class="flex items-center justify-between mb-3">
+        <div class="text-xs font-semibold text-slate-700">答题卡（点击题号快速定位）</div>
+        <div class="flex items-center gap-3 text-[11px] text-slate-500">
+          <span class="flex items-center gap-1"><i class="inline-block w-2.5 h-2.5 rounded-sm bg-blue-600"></i>已答</span>
+          <span class="flex items-center gap-1"><i class="inline-block w-2.5 h-2.5 rounded-sm bg-emerald-500"></i>正确</span>
+          <span class="flex items-center gap-1"><i class="inline-block w-2.5 h-2.5 rounded-sm bg-rose-500"></i>错误</span>
+        </div>
+      </div>
+      <div id="answerSheetGrid" class="grid grid-cols-11 sm:grid-cols-[repeat(15,minmax(0,1fr))] gap-1.5"></div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <button id="btnToggleSheet" type="button" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-200 text-xs sm:text-sm font-medium flex items-center gap-2 transition">
+          <span>答题卡</span>
+          <span id="sheetProgressText" class="font-mono font-bold text-blue-600">0/55</span>
+          <span id="sheetChevron" class="text-xs text-slate-500">▲</span>
+        </button>
+        <div class="hidden sm:flex items-center gap-1.5">
+          <button id="btnPrevStep" type="button" class="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-xs font-medium text-slate-700">上一部分</button>
+          <button id="btnNextStep" type="button" class="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-xs font-medium text-slate-700">下一部分</button>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="btnResetPaper" type="button" class="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-xs sm:text-sm font-medium text-slate-600 transition">
+          重置作答
+        </button>
+        <button id="btnSubmitPaper" type="button" class="px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition">
+          交卷评分
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Word Selection Translation Popover -->
+  <div id="wordPopover" class="hidden fixed z-50 w-72 max-w-[calc(100vw-24px)] bg-white rounded-xl border border-slate-200 shadow-xl p-3.5 text-sm" role="region" aria-label="划词查询">
+    <div class="flex items-start justify-between gap-2">
+      <div>
+        <div id="popWord" class="font-bold text-base text-slate-900 english-text" aria-live="polite"></div>
+        <div id="popPhonetic" class="text-xs text-slate-500 font-mono mt-0.5"></div>
+      </div>
+      <button id="btnPopClose" type="button" aria-label="关闭划词查询" class="text-slate-400 hover:text-slate-600 text-base leading-none px-1">×</button>
+    </div>
+    <div id="popMeaning" class="mt-2 text-xs sm:text-sm text-slate-700 leading-relaxed"></div>
+    <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between gap-2">
+      <button id="btnPopSave" type="button" class="px-3 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs font-semibold transition flex items-center gap-1">
+        <span id="popSaveIcon">☆</span>
+        <span id="popSaveText">收藏生词</span>
+      </button>
+      <a id="popExternalDict" href="#" target="_blank" rel="noopener noreferrer" class="text-xs text-blue-600 hover:underline">更多释义 ↗</a>
+    </div>
+  </div>
+
+  <!-- Slide-over Vocabulary Book Drawer -->
+  <div id="vocabModal" class="hidden fixed inset-0 z-50 flex justify-end bg-slate-900/50 backdrop-blur-[1px]">
+    <div class="w-full max-w-md bg-white h-full shadow-2xl flex flex-col border-l border-slate-200">
+      <div class="px-5 py-4 bg-slate-900 text-white flex items-center justify-between">
+        <div>
+          <h2 class="font-bold text-base">我的生词本</h2>
+          <p class="text-xs text-slate-400 mt-0.5">选中英文单词即可查词并收藏</p>
+        </div>
+        <button id="btnCloseVocab" type="button" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center">✕</button>
+      </div>
+      <div class="p-4 border-b border-slate-200 flex items-center gap-2">
+        <input id="vocabSearchInput" type="text" placeholder="搜索已收藏单词..." class="flex-1 px-3 py-1.5 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        <button id="btnExportVocab" type="button" class="px-3 py-1.5 text-xs font-medium rounded-lg bg-blue-600 hover:bg-blue-700 text-white">导出</button>
+      </div>
+      <p id="vocabStorageStatus" role="status" class="px-4 text-xs text-amber-800"></p>
+      <div id="vocabListBody" class="flex-1 overflow-y-auto p-4 space-y-2.5"></div>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settingsModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4">
+    <div class="w-full max-w-md bg-white rounded-2xl border border-slate-200 shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 bg-slate-900 text-white flex items-center justify-between">
+        <h2 class="font-bold text-base">显示与音频设置</h2>
+        <button id="btnCloseSettings" type="button" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300">✕</button>
+      </div>
+      <div class="p-5 space-y-4 text-sm">
+        <div class="flex items-center justify-between">
+          <span class="font-medium text-slate-700">阅读排版</span>
+          <div class="inline-flex rounded-lg bg-slate-100 p-1 border border-slate-200">
+            <button id="setSplitBtn" type="button" class="px-3 py-1 text-xs font-medium rounded-md bg-blue-600 text-white">左右分屏</button>
+            <button id="setStackBtn" type="button" class="px-3 py-1 text-xs font-medium rounded-md text-slate-600">上下排列</button>
+          </div>
+        </div>
+        <div class="pt-3 border-t border-slate-200">
+          <label class="block font-medium text-slate-700 mb-2">替换本地听力 MP3（可选）</label>
+          <input id="localAudioInput" type="file" accept="audio/*" class="block w-full text-xs text-slate-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Score Report Modal -->
+  <div id="scoreModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4">
+    <div class="w-full max-w-lg bg-white rounded-2xl border border-slate-200 shadow-2xl overflow-hidden">
+      <div class="px-6 py-5 bg-slate-900 text-white flex items-center justify-between">
+        <div>
+          <h2 id="scoreModalTitle" class="font-bold text-lg">成绩报告</h2>
+          <p class="text-xs text-slate-400 mt-0.5">客观题折算分（听力 + 阅读，满分 497 分）</p>
+        </div>
+        <button id="btnCloseScore" type="button" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300">✕</button>
+      </div>
+      <div id="scoreModalBody" class="p-6 space-y-4"></div>
+      <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex justify-end gap-2">
+        <button id="btnScoreReview" type="button" class="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold">查看逐题解析</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Reset Modal -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4">
+    <div class="w-full max-w-sm bg-white rounded-2xl border border-slate-200 shadow-2xl p-5 space-y-4">
+      <h3 id="confirmTitle" class="font-bold text-base text-slate-900">确认操作</h3>
+      <p id="confirmDesc" class="text-sm text-slate-600"></p>
+      <div class="flex justify-end gap-2 pt-2">
+        <button id="btnConfirmCancel" type="button" class="px-3.5 py-1.5 rounded-lg border border-slate-200 text-sm text-slate-600 hover:bg-slate-100">取消</button>
+        <button id="btnConfirmOk" type="button" class="px-3.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold">确认</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  (function() {
+    const header = document.getElementById("mainHeader");
+    const audioBar = document.getElementById("audioBarWrap");
+    const mainEl = document.getElementById("mainContent");
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    window.addEventListener("pageshow", event => {
+      if (event.persisted) location.reload();
+    });
+    function updateStickyOffsets() {
+      const headerHeight = header.classList.contains("is-scrolled-away") ? 0 : header.offsetHeight;
+      document.documentElement.style.setProperty("--cet-header-height", `${headerHeight}px`);
+      document.documentElement.style.setProperty("--cet-audio-height", `${audioBar.offsetHeight}px`);
+    }
+    const stickyObserver = new ResizeObserver(updateStickyOffsets);
+    stickyObserver.observe(header);
+    stickyObserver.observe(audioBar);
+    function setHeaderHidden(hidden) {
+      if (header.classList.contains("is-scrolled-away") === hidden) return;
+      header.classList.toggle("is-scrolled-away", hidden);
+      updateStickyOffsets();
+    }
+    let scrollCheckpoint = window.scrollY;
+    let scrollFrame = 0;
+    window.addEventListener("scroll", () => {
+      if (scrollFrame) return;
+      scrollFrame = requestAnimationFrame(() => {
+        scrollFrame = 0;
+        const currentY = Math.max(0, window.scrollY);
+        const change = currentY - scrollCheckpoint;
+        if (currentY < 24) {
+          scrollCheckpoint = currentY;
+          setHeaderHidden(false);
+        } else if (Math.abs(change) >= 12) {
+          scrollCheckpoint = currentY;
+          const controlsHeight = header.offsetHeight + audioBar.offsetHeight;
+          const atQuestions = mainEl.getBoundingClientRect().top <= controlsHeight;
+          if (change < 0) setHeaderHidden(false);
+          else if (currentY >= Math.min(96, header.offsetHeight) && atQuestions &&
+              !header.querySelector(":focus-visible")) setHeaderHidden(true);
+        }
+      });
+    }, { passive: true });
+    header.addEventListener("focusin", () => setHeaderHidden(false));
+
+    let EXAM = null;
+    let DICT = {};
+    let PAPER_LIST = [];
+    let CURRENT_PAPER_ID = "";
+    const sitePath = location.pathname === "/tools/cet" ? "/tools/cet/" : location.pathname;
+    const base = new URL(".", new URL(sitePath, location.href));
+    let loadRequest = 0;
+    const paperURL = path => new URL(path, base).href;
+    async function fetchJSON(path) {
+      const response = await fetch(paperURL(path), { cache: "no-cache", signal: AbortSignal.timeout(12000) });
+      if (!response.ok) throw new Error(path + " · HTTP " + response.status);
+      return response.json();
+    }
+
+    let STEPS = [
+      { key: "writing", label: "写作", range: "Part I" },
+      { key: "listA", label: "长对话", range: "1-8" },
+      { key: "listB", label: "听力篇章", range: "9-15" },
+      { key: "listC", label: "讲座/讲话", range: "16-25" },
+      { key: "readA", label: "选词填空", range: "26-35" },
+      { key: "readB", label: "段落匹配", range: "36-45" },
+      { key: "rc1", label: "仔细阅读 1", range: "46-50" },
+      { key: "rc2", label: "仔细阅读 2", range: "51-55" },
+      { key: "trans", label: "翻译", range: "Part IV" }
+    ];
+
+    const VOCAB_KEY = "cet6_vocab_book_v3";
+    const DISPLAY_KEY = "cet_display_prefs";
+    const LAST_PAPER_KEY = "cet6_last_paper";
+    const paperProgress = new Map();
+    let vocabChangesInMemory = false;
+
+    const state = {
+      mode: "practice", // 'practice' | 'exam'
+      view: "step",     // 'step' | 'long'
+      step: "listA",    // default open to Listening Section A
+      splitLayout: true,
+      showTranscript: false,
+      showReadZh: {},
+      checkedSections: {},
+      paperSubmitted: false,
+      answers: {},      // { 1: "B", ..., 55: "D" }
+      writingText: "",
+      transText: "",
+      activeBlank: 26,
+      examSecondsLeft: 125 * 60,
+      examTimerId: null,
+      dark: false,
+      vocab: [],
+      popWord: null
+    };
+
+    function loadDisplayPreferences() {
+      try {
+        const previousPaper = localStorage.getItem(LAST_PAPER_KEY) || "default";
+        const raw = localStorage.getItem(DISPLAY_KEY) ||
+          localStorage.getItem("cet6_paper_" + previousPaper + "_v1");
+        if (raw) {
+          const saved = JSON.parse(raw);
+          if (typeof saved.dark === "boolean") state.dark = saved.dark;
+          if (typeof saved.splitLayout === "boolean") state.splitLayout = saved.splitLayout;
+        }
+      } catch (e) {}
+    }
+
+    function saveDisplayPreferences() {
+      try {
+        localStorage.setItem(DISPLAY_KEY, JSON.stringify({
+          dark: state.dark,
+          splitLayout: state.splitLayout
+        }));
+      } catch (e) {}
+    }
+
+    function readVocab() {
+      try {
+        const stored = JSON.parse(localStorage.getItem(VOCAB_KEY) || "[]");
+        if (Array.isArray(stored)) return stored.filter(entry => entry && typeof entry.word === "string");
+      } catch (e) {}
+      return null;
+    }
+
+    function refreshVocab() {
+      const stored = readVocab();
+      if (stored !== null && !vocabChangesInMemory) state.vocab = stored;
+      document.getElementById("vocabCountBadge").textContent = String(state.vocab.length);
+    }
+
+    function saveVocab() {
+      const status = document.getElementById("vocabStorageStatus");
+      try {
+        localStorage.setItem(VOCAB_KEY, JSON.stringify(state.vocab));
+        vocabChangesInMemory = false;
+        status.textContent = "";
+      } catch (e) {
+        vocabChangesInMemory = true;
+        status.textContent = "浏览器未能保存本次更改。离开前可导出生词。";
+      }
+      document.getElementById("vocabCountBadge").textContent = String(state.vocab.length);
+    }
+
+    // Build flat question map for scoring & answer sheet
+    let ALL_Q = {};
+    function indexPaper() {
+      ALL_Q = {};
+      EXAM.listening.sections.forEach(sec => {
+        sec.groups.forEach(g => {
+          g.questions.forEach(q => { ALL_Q[q.num] = { answer: q.answer, step: sec.stepKey, type: "listening" }; });
+        });
+      });
+      EXAM.readingA.questions.forEach(q => { ALL_Q[q.num] = { answer: q.answer, step: "readA", type: "readA" }; });
+      EXAM.readingB.questions.forEach(q => { ALL_Q[q.num] = { answer: q.answer, step: "readB", type: "readB" }; });
+      EXAM.readingC.forEach(p => {
+        p.questions.forEach(q => { ALL_Q[q.num] = { answer: q.answer, step: p.stepKey, type: "readC" }; });
+      });
+
+    }
+
+    function fmtTime(sec) {
+      const s = Math.max(0, Math.floor(sec || 0));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
+    }
+
+    function escHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function isSectionRevealed(stepKey) {
+      if (state.mode === "exam") return state.paperSubmitted;
+      return Boolean(state.checkedSections[stepKey] || state.paperSubmitted);
+    }
+
+    // Audio setup
+    const audioEl = document.getElementById("cetAudio");
+    const playPause = document.getElementById("btnPlayPause");
+    const audioControls = [playPause, ...["btnSeekBack", "btnSeekFwd", "audioProgress", "audioSpeed"]
+      .map(id => document.getElementById(id))];
+    function setAudioSource(source) {
+      const previous = audioEl.getAttribute("src");
+      if (previous?.startsWith("blob:")) URL.revokeObjectURL(previous);
+      if (source) audioEl.src = source;
+      else audioEl.removeAttribute("src");
+      audioEl.load();
+      for (const control of audioControls) control.disabled = !source;
+      document.getElementById("audioSourceNote").classList.toggle("hidden", Boolean(source));
+    }
+    audioEl.addEventListener("loadedmetadata", () => {
+      if (!Number.isFinite(audioEl.duration)) return;
+      document.getElementById("audioProgress").max = audioEl.duration;
+      document.getElementById("audioDurTime").textContent = fmtTime(audioEl.duration);
+    });
+    const transcriptPanel = document.getElementById("listeningTranscript");
+    const transcriptToggle = document.getElementById("btnToggleTranscript");
+    let timedTranscriptRows = [];
+    let activeTranscriptRow = null;
+
+    function syncAudioBarVisibility() {
+      const show = state.view === "long" || ["listA", "listB", "listC"].includes(state.step);
+      audioBar.classList.toggle("hidden", !show);
+      const lockTranscript = state.mode === "exam" && !state.paperSubmitted;
+      const expanded = show && !lockTranscript && state.showTranscript;
+      transcriptToggle.disabled = lockTranscript;
+      transcriptToggle.setAttribute("aria-expanded", String(expanded));
+      transcriptToggle.classList.toggle("opacity-40", lockTranscript);
+      transcriptToggle.classList.toggle("cursor-not-allowed", lockTranscript);
+      transcriptPanel.classList.toggle("hidden", !expanded);
+      if (expanded) updateActiveTranscriptLine(audioEl.currentTime);
+    }
+
+    function renderListeningTranscript() {
+      const groups = EXAM.listening.sections.flatMap(section => section.groups);
+      transcriptPanel.innerHTML = groups.filter(group => group.transcript.length).map(group => {
+        const lines = group.transcript.map((line, index) => {
+          const timed = Number.isFinite(line.t);
+          const end = group.transcript.slice(index + 1).find(next => Number.isFinite(next.t))?.t ??
+            group.end ?? EXAM.meta.audioDuration;
+          return `<div class="clause-item px-3 py-2.5 ${timed ? "cursor-pointer hover:bg-blue-50/50 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-500" : ""}" ${timed ? `data-time="${line.t}" data-end="${end}" role="button" tabindex="0"` : ""}>
+            <div class="flex items-center gap-2 text-xs font-mono text-slate-500 mb-1">
+              ${timed ? `<time>${fmtTime(line.t)}</time>` : ""}
+              ${line.speaker ? `<strong class="text-blue-700">${escHtml(line.speaker)}</strong>` : ""}
+            </div>
+            <p class="text-sm text-slate-800 english-text">${escHtml(line.en)}</p>
+          </div>`;
+        }).join("");
+        return `<section class="divide-y divide-slate-100">
+          <h3 class="px-3 py-1.5 bg-slate-50 text-xs font-semibold text-slate-600">${escHtml(group.qRange)}</h3>
+          ${lines}
+        </section>`;
+      }).join("") || '<p class="px-3 py-3 text-sm text-slate-500">本套暂无听力原文</p>';
+      timedTranscriptRows = Array.from(transcriptPanel.querySelectorAll("[data-time]"), row => ({
+        row, start: Number(row.dataset.time), end: Number(row.dataset.end)
+      }));
+      activeTranscriptRow = null;
+      transcriptPanel.scrollTop = 0;
+    }
+
+    function updateActiveTranscriptLine(curTime) {
+      if (transcriptPanel.classList.contains("hidden")) return;
+      const next = timedTranscriptRows.find(line => curTime >= line.start && curTime < line.end)?.row ?? null;
+      for (const { row, end } of timedTranscriptRows) {
+        row.classList.toggle("clause-done", curTime >= end);
+      }
+      if (activeTranscriptRow === next) return;
+      activeTranscriptRow?.classList.remove("clause-active");
+      activeTranscriptRow = next;
+      if (next) {
+        next.classList.add("clause-active");
+        if (!transcriptPanel.contains(document.activeElement) && !window.getSelection()?.toString().trim()) {
+          transcriptPanel.scrollTo({ top: Math.max(0, next.offsetTop - 24), behavior: "smooth" });
+        }
+      }
+    }
+
+    audioEl.addEventListener("timeupdate", () => {
+      const cur = audioEl.currentTime || 0;
+      if (!EXAM) return;
+      const dur = audioEl.duration || EXAM.meta.audioDuration;
+      document.getElementById("audioCurTime").textContent = fmtTime(cur);
+      document.getElementById("audioDurTime").textContent = fmtTime(dur);
+      const prog = document.getElementById("audioProgress");
+      prog.max = dur;
+      prog.value = cur;
+      updateActiveTranscriptLine(cur);
+    });
+    audioEl.addEventListener("play", () => {
+      playPause.textContent = "❚❚";
+      playPause.setAttribute("aria-label", "暂停听力");
+      document.getElementById("audioWave").classList.remove("wave-paused");
+      if (!audioBar.classList.contains("hidden")) {
+        setHeaderHidden(true);
+        if (window.scrollY < header.offsetHeight) {
+          window.scrollTo({ top: header.offsetHeight, behavior: "instant" });
+        }
+      }
+    });
+    audioEl.addEventListener("pause", () => {
+      playPause.textContent = "▶";
+      playPause.setAttribute("aria-label", "播放听力");
+      document.getElementById("audioWave").classList.add("wave-paused");
+    });
+
+    // Render Step Tabs
+    function renderStepTabs() {
+      const wrap = document.getElementById("stepTabs");
+      wrap.innerHTML = STEPS.map(s => {
+        const active = state.view === "step" && state.step === s.key;
+        return `<button type="button" data-step="${s.key}" class="step-tab-btn px-3 py-1.5 rounded-md text-xs font-medium whitespace-nowrap transition ${active ? "bg-blue-600 text-white shadow-sm" : "text-slate-300 hover:text-white hover:bg-slate-700"}">
+          ${s.label}
+        </button>`;
+      }).join("");
+      wrap.querySelectorAll(".step-tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.step = btn.dataset.step;
+          if (state.view === "long") {
+            const target = document.getElementById(`sec_${state.step}`);
+            if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+          } else {
+            renderAll();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }
+        });
+      });
+    }
+
+    // Section Builders
+    function writingWordRange() {
+      return EXAM.meta.level === "cet4" ? "120–180" : "150–200";
+    }
+
+    function buildWritingSection() {
+      const w = EXAM.writing;
+      const revealed = isSectionRevealed("writing");
+      const wc = state.writingText.trim() ? state.writingText.trim().split(/\s+/).length : 0;
+      return `
+        <section id="sec_writing" class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="px-6 py-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3 bg-slate-50">
+            <div>
+              <h2 class="text-base font-bold text-slate-900">Part I Writing</h2>
+              <p class="text-xs text-slate-500 mt-0.5">30 minutes · ${writingWordRange()} words</p>
+            </div>
+            ${state.mode === "practice" ? `<button type="button" data-check-sec="writing" class="btn-check-sec px-3.5 py-1.5 rounded-lg ${revealed ? "bg-slate-200 text-slate-700" : "bg-emerald-600 hover:bg-emerald-700 text-white"} text-xs font-semibold transition">
+              ${revealed ? "隐藏参考范文" : "查看范文与解析"}
+            </button>` : ""}
+          </div>
+          <div class="p-6 space-y-5">
+            <div class="p-4 rounded-lg bg-slate-50 border border-slate-200 text-sm text-slate-700 english-text whitespace-pre-line">${escHtml(w.directions)}</div>
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <label class="text-xs font-semibold text-slate-600">作答区</label>
+                <span id="writingWordCount" class="text-xs font-mono text-slate-500">词数：${wc} / ${writingWordRange()}</span>
+              </div>
+              <textarea id="writingTextarea" rows="10" placeholder="在此输入英文作文..." class="w-full p-4 rounded-xl border border-slate-300 text-sm english-text focus:outline-none focus:ring-2 focus:ring-blue-500">${escHtml(state.writingText)}</textarea>
+            </div>
+            ${revealed ? `
+              <div class="space-y-4 pt-4 border-t border-slate-200">
+                <div class="p-4 rounded-xl bg-blue-50 border border-blue-200">
+                  <div class="text-xs font-bold text-blue-800 mb-1.5">审题思路</div>
+                  <p class="text-sm text-slate-700 leading-relaxed">${escHtml(w.analysis)}</p>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                  <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+                    <div class="text-xs font-bold text-slate-800">参考范文</div>
+                    ${w.modelEssay.map(p => `<p class="text-sm text-slate-800 english-text">${escHtml(p)}</p>`).join("")}
+                  </div>
+                  <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+                    <div class="text-xs font-bold text-slate-800">参考译文</div>
+                    ${w.modelTranslation.map(p => `<p class="text-sm text-slate-700 leading-relaxed">${escHtml(p)}</p>`).join("")}
+                  </div>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                  <div class="text-xs font-bold text-slate-800 mb-2">话题词汇</div>
+                  <div class="flex flex-wrap gap-2">
+                    ${w.vocab.map(([en, zh]) => `<span class="px-2.5 py-1 rounded-md bg-white border border-slate-200 text-xs"><strong class="text-blue-700 english-text">${escHtml(en)}</strong> <span class="text-slate-600">${escHtml(zh)}</span></span>`).join("")}
+                  </div>
+                </div>
+              </div>
+            ` : ""}
+          </div>
+        </section>
+      `;
+    }
+
+    function buildListeningSection(sec) {
+      const revealed = isSectionRevealed(sec.stepKey);
+
+      return `
+        <section id="sec_${sec.stepKey}" class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="px-6 py-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3 bg-slate-50">
+            <div>
+              <h2 class="text-base font-bold text-slate-900">Part II Listening Comprehension · ${sec.title}</h2>
+              <p class="text-xs text-slate-500 mt-0.5">${escHtml(sec.subtitle)}
+                ${EXAM.meta.listeningSource ? ` · 共用第${escHtml(EXAM.meta.listeningSource.slice(-1))}套听力` : ""}
+              </p>
+            </div>
+            ${state.mode === "practice" ? `<button type="button" data-check-sec="${sec.stepKey}" class="btn-check-sec px-3.5 py-1.5 rounded-lg ${revealed ? "bg-slate-200 text-slate-700" : "bg-emerald-600 hover:bg-emerald-700 text-white"} text-xs font-semibold transition">
+              ${revealed ? "隐藏答案解析" : "核对本节答案"}
+            </button>` : ""}
+          </div>
+          <div class="p-6 space-y-6">
+            <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-600 english-text">${escHtml(sec.directions)}</div>
+            ${sec.groups.map(group => `
+              <div class="pt-3 border-t border-slate-200 first:border-t-0 first:pt-0 space-y-4">
+                <h3 class="text-xs font-semibold text-slate-500">${escHtml(group.qRange)}</h3>
+                ${group.questions.map(q => buildChoiceQuestionCard(q, revealed, revealed, true)).join("")}
+              </div>
+            `).join("")}
+          </div>
+        </section>
+      `;
+    }
+
+    function buildChoiceQuestionCard(q, revealed, showStem, isListening) {
+      const userAns = state.answers[q.num] || "";
+      const isRight = userAns === q.answer;
+      return `
+        <div id="qcard_${q.num}" class="p-4 rounded-xl border border-slate-200 bg-white space-y-2.5">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-start gap-2">
+              <span class="inline-flex items-center justify-center w-6 h-6 rounded-md bg-slate-900 text-white text-xs font-bold shrink-0">${q.num}</span>
+              ${showStem ? `
+                <div>
+                  <div class="text-sm font-semibold text-slate-900 english-text">${escHtml(q.stem || "题干待核对")}</div>
+                  ${isListening && revealed && q.stemZh ? `<div class="text-xs text-slate-500 mt-0.5">${escHtml(q.stemZh)}</div>` : ""}
+                </div>
+              ` : ""}
+            </div>
+            ${revealed ? `
+              <span class="px-2 py-0.5 rounded text-xs font-bold shrink-0 ${isRight ? "bg-emerald-100 text-emerald-700" : "bg-rose-100 text-rose-700"}">
+                ${isRight ? "✓ 正确" : `✗ 答案 ${q.answer}`}
+              </span>
+            ` : ""}
+          </div>
+          <div class="grid grid-cols-1 gap-2 pt-0.5">
+            ${q.options.map((opt, idx) => {
+              const letter = ["A", "B", "C", "D"][idx];
+              const selected = userAns === letter;
+              let cls = "border-slate-200 bg-slate-50/50 hover:bg-blue-50/50";
+              if (revealed) {
+                if (letter === q.answer) cls = "option-correct";
+                else if (selected && letter !== q.answer) cls = "option-wrong";
+              } else if (selected) {
+                cls = "option-selected";
+              }
+              return `
+                <button type="button" data-qnum="${q.num}" data-opt="${letter}" class="opt-btn option-card w-full text-left px-3.5 py-2.5 rounded-lg border text-sm english-text flex items-start gap-2.5 ${cls}">
+                  <span class="w-5 h-5 rounded-full border text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 ${selected ? "bg-blue-600 text-white border-blue-600" : "border-slate-300 text-slate-600 bg-white"}">${letter}</span>
+                  <span class="text-slate-800">${escHtml(opt.replace(/^[A-D]\)\s*/, ""))}</span>
+                </button>
+              `;
+            }).join("")}
+          </div>
+          ${revealed ? `
+            <div class="mt-2 p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-700 leading-relaxed">
+              <strong class="text-blue-700">解析：</strong>${escHtml(q.explanation || "解析待核对")}
+            </div>
+          ` : ""}
+        </div>
+      `;
+    }
+
+    function buildReadingASection() {
+      const r = EXAM.readingA;
+      const revealed = isSectionRevealed("readA");
+      const showZh = Boolean(state.showReadZh.readA);
+      const usedLetters = new Set();
+      r.questions.forEach(q => { if (state.answers[q.num]) usedLetters.add(state.answers[q.num]); });
+
+      const wordMap = {};
+      r.wordBank.forEach(w => { wordMap[w.letter] = w; });
+
+      const renderParagraph = (p) => {
+        return escHtml(p).replace(/\{\{(\d+)\}\}|___(\d+)___/g, (_, current, legacy) => {
+          const num = Number(current ?? legacy);
+          const chosen = state.answers[num] || "";
+          const word = chosen && wordMap[chosen] ? `${chosen}) ${wordMap[chosen].word}` : `(${num})`;
+          const qObj = r.questions.find(x => x.num === num);
+          const isAct = state.activeBlank === num && !revealed;
+          let cls = "border-slate-300 bg-slate-100 text-slate-700";
+          if (revealed) {
+            cls = chosen === qObj.answer
+              ? "border-emerald-500 bg-emerald-50 text-emerald-700"
+              : "border-rose-500 bg-rose-50 text-rose-700";
+          } else if (isAct) {
+            cls = "border-blue-600 bg-blue-50 text-blue-700 ring-2 ring-blue-200";
+          } else if (chosen) {
+            cls = "border-blue-400 bg-blue-50/70 text-blue-800";
+          }
+          return `<button type="button" id="qcard_${num}" data-blank="${num}" class="blank-slot inline-flex items-center px-2 py-0.5 mx-1 rounded-md border text-xs font-semibold transition ${cls}">${escHtml(word)}</button>${revealed && chosen !== qObj.answer ? `<span class="text-xs font-bold text-emerald-600 mr-1">[${qObj.answer} ${qObj.word}]</span>` : ""}`;
+        });
+      };
+
+      return `
+        <section id="sec_readA" class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="px-6 py-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3 bg-slate-50">
+            <div>
+              <h2 class="text-base font-bold text-slate-900">Part III Reading Comprehension · Section A 选词填空</h2>
+              <p class="text-xs text-slate-500 mt-0.5">Questions 26 to 35</p>
+            </div>
+            <div class="flex items-center gap-2">
+              ${revealed ? `<button type="button" data-zh-sec="readA" class="btn-zh-sec px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-xs font-medium">${showZh ? "隐藏译文" : "全文译文"}</button>` : ""}
+              ${state.mode === "practice" ? `<button type="button" data-check-sec="readA" class="btn-check-sec px-3.5 py-1.5 rounded-lg ${revealed ? "bg-slate-200 text-slate-700" : "bg-emerald-600 hover:bg-emerald-700 text-white"} text-xs font-semibold transition">
+                ${revealed ? "隐藏答案解析" : "核对本节答案"}
+              </button>` : ""}
+            </div>
+          </div>
+          <div class="p-6 space-y-5">
+            <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-600 english-text">${escHtml(r.directions)}</div>
+            <div class="${state.splitLayout ? "grid grid-cols-1 lg:grid-cols-12 gap-6 items-start" : "space-y-6"}">
+              <div class="${state.splitLayout ? "lg:col-span-8" : ""} space-y-4">
+                ${r.paragraphs.map((p, idx) => `
+                  <div>
+                    <p class="text-sm sm:text-[15px] text-slate-800 english-text">${renderParagraph(p)}</p>
+                    ${revealed && showZh && r.translation[idx] ? `<p class="mt-1.5 text-xs text-slate-500 leading-relaxed pl-3 border-l-2 border-slate-200">${escHtml(r.translation[idx])}</p>` : ""}
+                  </div>
+                `).join("")}
+              </div>
+              <div class="${state.splitLayout ? "lg:col-span-4 lg:sticky lg:top-[130px]" : ""} bg-slate-50 rounded-xl border border-slate-200 p-4 space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-slate-800">Word Bank（当前填空：#${state.activeBlank}）</span>
+                  ${state.answers[state.activeBlank] && !revealed ? `<button type="button" id="btnClearBlank" class="text-xs text-rose-600 hover:underline">清除当前空</button>` : ""}
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-2">
+                  ${r.wordBank.map(w => {
+                    const used = usedLetters.has(w.letter);
+                    return `
+                      <button type="button" data-bank-letter="${w.letter}" class="bank-word-btn px-2.5 py-2 rounded-lg border text-left text-xs transition ${used ? "bg-slate-100 border-slate-200 text-slate-400 line-through" : "bg-white border-slate-200 hover:border-blue-500 hover:bg-blue-50 text-slate-800"}">
+                        <span class="font-bold text-blue-600 mr-1">${w.letter})</span>
+                        <span class="english-text font-medium">${escHtml(w.word)}</span>
+                        ${revealed ? `<div class="text-[11px] text-slate-500 mt-0.5 no-underline">${escHtml(w.pos)} ${escHtml(w.meaning)}</div>` : ""}
+                      </button>
+                    `;
+                  }).join("")}
+                </div>
+              </div>
+            </div>
+            ${revealed ? `
+              <div class="pt-4 border-t border-slate-200 grid grid-cols-1 md:grid-cols-2 gap-3">
+                ${r.questions.map(q => {
+                  const ok = state.answers[q.num] === q.answer;
+                  return `<div class="p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs leading-relaxed">
+                    <span class="font-bold ${ok ? "text-emerald-600" : "text-rose-600"}">${q.num}. 答案 ${q.answer}) ${q.word}</span>
+                    <span class="text-slate-600 ml-1.5">${escHtml(q.explanation || "解析待核对")}</span>
+                  </div>`;
+                }).join("")}
+              </div>
+            ` : ""}
+          </div>
+        </section>
+      `;
+    }
+
+    function buildReadingBSection() {
+      const r = EXAM.readingB;
+      const revealed = isSectionRevealed("readB");
+      const showZh = Boolean(state.showReadZh.readB);
+      const letters = r.paragraphs.map(p => p.letter);
+
+      return `
+        <section id="sec_readB" class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="px-6 py-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3 bg-slate-50">
+            <div>
+              <h2 class="text-base font-bold text-slate-900">Part III Reading Comprehension · Section B 段落匹配</h2>
+              <p class="text-xs text-slate-500 mt-0.5">Questions 36 to 45</p>
+            </div>
+            <div class="flex items-center gap-2">
+              ${revealed ? `<button type="button" data-zh-sec="readB" class="btn-zh-sec px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-xs font-medium">${showZh ? "隐藏译文" : "段落译文"}</button>` : ""}
+              ${state.mode === "practice" ? `<button type="button" data-check-sec="readB" class="btn-check-sec px-3.5 py-1.5 rounded-lg ${revealed ? "bg-slate-200 text-slate-700" : "bg-emerald-600 hover:bg-emerald-700 text-white"} text-xs font-semibold transition">
+                ${revealed ? "隐藏答案解析" : "核对本节答案"}
+              </button>` : ""}
+            </div>
+          </div>
+          <div class="p-6 space-y-5">
+            <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-600 english-text">${escHtml(r.directions)}</div>
+            <div class="${state.splitLayout ? "grid grid-cols-1 lg:grid-cols-12 gap-6 items-start" : "space-y-6"}">
+              <div class="${state.splitLayout ? "lg:col-span-7 lg:max-h-[72vh] lg:overflow-y-auto lg:pr-2" : ""} space-y-4">
+                <h3 class="text-base font-bold text-slate-900 english-text">${escHtml(r.title)}</h3>
+                ${r.paragraphs.map(p => `
+                  <div class="p-3.5 rounded-lg bg-slate-50/70 border border-slate-200/80">
+                    <p class="text-sm text-slate-800 english-text"><strong class="text-blue-700 mr-1.5">${p.letter})</strong>${escHtml(p.en)}</p>
+                    ${revealed && showZh ? `<p class="mt-2 text-xs text-slate-500 leading-relaxed">${escHtml(p.zh)}</p>` : ""}
+                  </div>
+                `).join("")}
+              </div>
+              <div class="${state.splitLayout ? "lg:col-span-5 lg:max-h-[72vh] lg:overflow-y-auto lg:pr-1" : ""} space-y-3">
+                ${r.questions.map(q => {
+                  const chosen = state.answers[q.num] || "";
+                  const isRight = chosen === q.answer;
+                  return `
+                    <div id="qcard_${q.num}" class="p-3.5 rounded-xl border ${revealed ? (isRight ? "border-emerald-300 bg-emerald-50/40" : "border-rose-300 bg-rose-50/40") : "border-slate-200 bg-white"} space-y-2">
+                      <div class="flex items-start justify-between gap-2">
+                        <p class="text-xs sm:text-sm text-slate-800 english-text"><strong class="text-slate-900 mr-1">${q.num}.</strong>${escHtml(q.statement)}</p>
+                        <select data-match-q="${q.num}" class="match-select px-2 py-1 rounded-md border border-slate-300 text-xs font-bold bg-white shrink-0">
+                          <option value="">选择段落</option>
+                          ${letters.map(l => `<option value="${l}" ${chosen === l ? "selected" : ""}>${l}</option>`).join("")}
+                        </select>
+                      </div>
+                      ${revealed ? `
+                        <div class="text-xs text-slate-600 pt-1 border-t border-slate-200/70">
+                          <strong class="${isRight ? "text-emerald-700" : "text-rose-600"}">答案 ${q.answer}</strong> · ${escHtml(q.explanation || "解析待核对")}
+                        </div>
+                      ` : ""}
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function buildReadingCSection(passage) {
+      const revealed = isSectionRevealed(passage.stepKey);
+      const showZh = Boolean(state.showReadZh[passage.stepKey]);
+      return `
+        <section id="sec_${passage.stepKey}" class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="px-6 py-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3 bg-slate-50">
+            <div>
+              <h2 class="text-base font-bold text-slate-900">Part III Reading Comprehension · ${passage.title}</h2>
+              <p class="text-xs text-slate-500 mt-0.5">${passage.qRange}</p>
+            </div>
+            <div class="flex items-center gap-2">
+              ${revealed ? `<button type="button" data-zh-sec="${passage.stepKey}" class="btn-zh-sec px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-xs font-medium">${showZh ? "隐藏译文" : "全文译文"}</button>` : ""}
+              ${state.mode === "practice" ? `<button type="button" data-check-sec="${passage.stepKey}" class="btn-check-sec px-3.5 py-1.5 rounded-lg ${revealed ? "bg-slate-200 text-slate-700" : "bg-emerald-600 hover:bg-emerald-700 text-white"} text-xs font-semibold transition">
+                ${revealed ? "隐藏答案解析" : "核对本节答案"}
+              </button>` : ""}
+            </div>
+          </div>
+          <div class="p-6 space-y-5">
+            <div class="${state.splitLayout ? "grid grid-cols-1 lg:grid-cols-12 gap-6 items-start" : "space-y-6"}">
+              <div class="${state.splitLayout ? "lg:col-span-7 lg:sticky lg:top-[130px] lg:max-h-[75vh] lg:overflow-y-auto lg:pr-2" : ""} space-y-4">
+                ${passage.paragraphs.map(p => `
+                  <div>
+                    <p class="text-sm sm:text-[15px] text-slate-800 english-text">${escHtml(p.en)}</p>
+                    ${revealed && showZh ? `<p class="mt-1.5 text-xs text-slate-500 leading-relaxed pl-3 border-l-2 border-slate-200">${escHtml(p.zh)}</p>` : ""}
+                  </div>
+                `).join("")}
+              </div>
+              <div class="${state.splitLayout ? "lg:col-span-5" : ""} space-y-4">
+                ${passage.questions.map(q => buildChoiceQuestionCard(q, revealed, true, false)).join("")}
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function buildTranslationSection() {
+      const tr = EXAM.translation;
+      const revealed = isSectionRevealed("trans");
+      const wc = state.transText.trim() ? state.transText.trim().split(/\s+/).length : 0;
+      return `
+        <section id="sec_trans" class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="px-6 py-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3 bg-slate-50">
+            <div>
+              <h2 class="text-base font-bold text-slate-900">Part IV Translation</h2>
+              <p class="text-xs text-slate-500 mt-0.5">30 minutes · 汉译英</p>
+            </div>
+            ${state.mode === "practice" ? `<button type="button" data-check-sec="trans" class="btn-check-sec px-3.5 py-1.5 rounded-lg ${revealed ? "bg-slate-200 text-slate-700" : "bg-emerald-600 hover:bg-emerald-700 text-white"} text-xs font-semibold transition">
+              ${revealed ? "隐藏参考译文" : "查看译文与点拨"}
+            </button>` : ""}
+          </div>
+          <div class="p-6 space-y-5">
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm sm:text-[15px] text-slate-800 leading-relaxed">${escHtml(tr.source)}</div>
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <label class="text-xs font-semibold text-slate-600">译文作答区</label>
+                <span id="transWordCount" class="text-xs font-mono text-slate-500">词数：${wc}</span>
+              </div>
+              <textarea id="transTextarea" rows="8" placeholder="在此输入英文译文..." class="w-full p-4 rounded-xl border border-slate-300 text-sm english-text focus:outline-none focus:ring-2 focus:ring-blue-500">${escHtml(state.transText)}</textarea>
+            </div>
+            ${revealed ? `
+              <div class="space-y-4 pt-4 border-t border-slate-200">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                  <div class="p-4 rounded-xl bg-blue-50 border border-blue-200">
+                    <div class="text-xs font-bold text-blue-800 mb-2">参考译文（高配版）</div>
+                    <p class="text-sm text-slate-800 english-text">${escHtml(tr.highModel)}</p>
+                  </div>
+                  <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                    <div class="text-xs font-bold text-slate-800 mb-2">参考译文（基础版）</div>
+                    <p class="text-sm text-slate-700 english-text">${escHtml(tr.basicModel)}</p>
+                  </div>
+                </div>
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                  <div class="text-xs font-bold text-slate-800">逐句翻译点拨</div>
+                  ${tr.notes.map(([zh, tip], i) => `<div class="text-xs leading-relaxed"><strong class="text-slate-900">${i+1}. ${escHtml(zh)}</strong><div class="text-slate-600 mt-0.5">${escHtml(tip)}</div></div>`).join("")}
+                </div>
+              </div>
+            ` : ""}
+          </div>
+        </section>
+      `;
+    }
+
+    function renderMainContent() {
+      if (!EXAM) return;
+      const main = document.getElementById("mainContent");
+      const builders = {
+        writing: () => buildWritingSection(),
+        listA: () => buildListeningSection(EXAM.listening.sections[0]),
+        listB: () => buildListeningSection(EXAM.listening.sections[1]),
+        listC: () => buildListeningSection(EXAM.listening.sections[2]),
+        readA: () => buildReadingASection(),
+        readB: () => buildReadingBSection(),
+        rc1: () => buildReadingCSection(EXAM.readingC[0]),
+        rc2: () => buildReadingCSection(EXAM.readingC[1]),
+        trans: () => buildTranslationSection()
+      };
+      if (state.view === "long") {
+        main.innerHTML = STEPS.map(s => builders[s.key]()).join("");
+      } else {
+        main.innerHTML = builders[state.step]();
+      }
+      bindMainEvents();
+    }
+
+    function bindMainEvents() {
+      // Check section buttons
+      document.querySelectorAll(".btn-check-sec").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const k = btn.dataset.checkSec;
+          state.checkedSections[k] = !state.checkedSections[k];
+          renderMainContent();
+          renderAnswerSheet();
+        });
+      });
+
+      // Toggle reading translation
+      document.querySelectorAll(".btn-zh-sec").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const k = btn.dataset.zhSec;
+          state.showReadZh[k] = !state.showReadZh[k];
+          renderMainContent();
+        });
+      });
+
+      // Multiple choice options
+      document.querySelectorAll(".opt-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const num = Number(btn.dataset.qnum);
+          const opt = btn.dataset.opt;
+          if (state.paperSubmitted && state.mode === "exam") return;
+          state.answers[num] = opt;
+          renderMainContent();
+          renderAnswerSheet();
+        });
+      });
+
+      // Reading A blanks
+      document.querySelectorAll(".blank-slot").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.activeBlank = Number(btn.dataset.blank);
+          renderMainContent();
+        });
+      });
+      document.querySelectorAll(".bank-word-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (isSectionRevealed("readA")) return;
+          const letter = btn.dataset.bankLetter;
+          // Remove if already assigned elsewhere
+          Object.keys(state.answers).forEach(k => {
+            const kn = Number(k);
+            if (kn >= 26 && kn <= 35 && state.answers[kn] === letter) delete state.answers[kn];
+          });
+          state.answers[state.activeBlank] = letter;
+          // Auto advance to next empty blank
+          for (let n = 26; n <= 35; n++) {
+            if (!state.answers[n]) { state.activeBlank = n; break; }
+          }
+          renderMainContent();
+          renderAnswerSheet();
+        });
+      });
+      const clearBtn = document.getElementById("btnClearBlank");
+      if (clearBtn) {
+        clearBtn.addEventListener("click", () => {
+          delete state.answers[state.activeBlank];
+          renderMainContent();
+          renderAnswerSheet();
+        });
+      }
+
+      // Reading B selects
+      document.querySelectorAll(".match-select").forEach(sel => {
+        sel.addEventListener("change", () => {
+          const num = Number(sel.dataset.matchQ);
+          if (sel.value) state.answers[num] = sel.value;
+          else delete state.answers[num];
+          renderAnswerSheet();
+        });
+      });
+
+      // Writing & Translation textareas
+      const wTa = document.getElementById("writingTextarea");
+      if (wTa) {
+        wTa.addEventListener("input", () => {
+          state.writingText = wTa.value;
+          const wc = wTa.value.trim() ? wTa.value.trim().split(/\s+/).length : 0;
+          document.getElementById("writingWordCount").textContent = `词数：${wc} / ${writingWordRange()}`;
+        });
+      }
+      const tTa = document.getElementById("transTextarea");
+      if (tTa) {
+        tTa.addEventListener("input", () => {
+          state.transText = tTa.value;
+          const wc = tTa.value.trim() ? tTa.value.trim().split(/\s+/).length : 0;
+          document.getElementById("transWordCount").textContent = `词数：${wc}`;
+        });
+      }
+    }
+
+    function renderAnswerSheet() {
+      const grid = document.getElementById("answerSheetGrid");
+      let answeredCount = 0;
+      let html = "";
+      for (let i = 1; i <= 55; i++) {
+        const meta = ALL_Q[i];
+        const ans = state.answers[i];
+        if (ans) answeredCount++;
+        if (!meta) continue;
+        const rev = isSectionRevealed(meta.step);
+        let cls = "bg-white border-slate-300 text-slate-700 hover:border-blue-500";
+        if (rev) {
+          if (ans === meta.answer) cls = "bg-emerald-500 border-emerald-600 text-white";
+          else cls = "bg-rose-500 border-rose-600 text-white";
+        } else if (ans) {
+          cls = "bg-blue-600 border-blue-700 text-white";
+        }
+        html += `<button type="button" data-jump-q="${i}" class="sheet-q-btn h-7 rounded-md border text-xs font-mono font-semibold transition ${cls}">${i}</button>`;
+      }
+      grid.innerHTML = html;
+      document.getElementById("sheetProgressText").textContent = `${answeredCount}/55`;
+
+      grid.querySelectorAll(".sheet-q-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const num = Number(btn.dataset.jumpQ);
+          const targetStep = ALL_Q[num].step;
+          if (state.view === "step" && state.step !== targetStep) {
+            state.step = targetStep;
+            renderAll();
+          }
+          setTimeout(() => {
+            const el = document.getElementById(`qcard_${num}`);
+            if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+          }, 50);
+        });
+      });
+    }
+
+    function renderAll() {
+      if (!EXAM) return;
+      renderStepTabs();
+      syncAudioBarVisibility();
+      renderMainContent();
+      renderAnswerSheet();
+      // Mode buttons style
+      const pBtn = document.getElementById("btnModePractice");
+      const eBtn = document.getElementById("btnModeExam");
+      const timerBadge = document.getElementById("examTimerBadge");
+      if (state.mode === "practice") {
+        pBtn.className = "px-3 py-1.5 text-xs sm:text-sm font-medium rounded-md transition-all bg-blue-600 text-white shadow";
+        eBtn.className = "px-3 py-1.5 text-xs sm:text-sm font-medium rounded-md transition-all text-slate-300 hover:text-white";
+        timerBadge.classList.add("hidden");
+        timerBadge.classList.remove("flex");
+      } else {
+        eBtn.className = "px-3 py-1.5 text-xs sm:text-sm font-medium rounded-md transition-all bg-rose-600 text-white shadow";
+        pBtn.className = "px-3 py-1.5 text-xs sm:text-sm font-medium rounded-md transition-all text-slate-300 hover:text-white";
+        timerBadge.classList.remove("hidden");
+        timerBadge.classList.add("flex");
+      }
+      // View buttons
+      for (const [id, view] of [["btnViewStep", "step"], ["btnViewLong", "long"]]) {
+        const button = document.getElementById(id);
+        const active = state.view === view;
+        button.setAttribute("aria-pressed", String(active));
+        button.className = "px-2.5 py-1.5 text-xs sm:text-sm font-medium whitespace-nowrap rounded-md " +
+          (active ? "bg-blue-600 text-white" : "text-slate-300 hover:text-white hover:bg-slate-700");
+      }
+      // Prev/Next visibility
+      const idx = STEPS.findIndex(s => s.key === state.step);
+      document.getElementById("btnPrevStep").disabled = state.view === "long" || idx <= 0;
+      document.getElementById("btnNextStep").disabled = state.view === "long" || idx >= STEPS.length - 1;
+    }
+
+    // Practice score weights: Listening A+B=7.1*15, C=14.2*10 => 248.5; Reading A=3.55*10, B=7.1*10, C=14.2*10 => 248.5)
+    function submitPaper() {
+      if (!EXAM) return;
+      state.paperSubmitted = true;
+      STEPS.forEach(s => { state.checkedSections[s.key] = true; });
+      if (state.examTimerId) { clearInterval(state.examTimerId); state.examTimerId = null; }
+      renderAll();
+
+      let lAB = 0, lC = 0, rA = 0, rB = 0, rC = 0;
+      for (let i = 1; i <= 15; i++) if (ALL_Q[i]?.answer && state.answers[i] === ALL_Q[i].answer) lAB++;
+      for (let i = 16; i <= 25; i++) if (ALL_Q[i]?.answer && state.answers[i] === ALL_Q[i].answer) lC++;
+      for (let i = 26; i <= 35; i++) if (ALL_Q[i]?.answer && state.answers[i] === ALL_Q[i].answer) rA++;
+      for (let i = 36; i <= 45; i++) if (ALL_Q[i]?.answer && state.answers[i] === ALL_Q[i].answer) rB++;
+      for (let i = 46; i <= 55; i++) if (ALL_Q[i]?.answer && state.answers[i] === ALL_Q[i].answer) rC++;
+
+      const listenScore = +(lAB * 7.1 + lC * 14.2).toFixed(1);
+      const readScore = +(rA * 3.55 + rB * 7.1 + rC * 14.2).toFixed(1);
+      const totalObj = +(listenScore + readScore).toFixed(1);
+      const correctTotal = lAB + lC + rA + rB + rC;
+
+      document.getElementById("scoreModalBody").innerHTML = `
+        <div class="grid grid-cols-3 gap-3 text-center">
+          <div class="p-3.5 rounded-xl bg-blue-50 border border-blue-200">
+            <div class="text-xs text-slate-600">客观题总分</div>
+            <div class="text-2xl font-extrabold text-blue-700 mt-1">${totalObj}</div>
+            <div class="text-[11px] text-slate-500">满分 497</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-indigo-50 border border-indigo-200">
+            <div class="text-xs text-slate-600">听力得分</div>
+            <div class="text-2xl font-extrabold text-indigo-700 mt-1">${listenScore}</div>
+            <div class="text-[11px] text-slate-500">答对 ${lAB + lC}/25</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200">
+            <div class="text-xs text-slate-600">阅读得分</div>
+            <div class="text-2xl font-extrabold text-emerald-700 mt-1">${readScore}</div>
+            <div class="text-[11px] text-slate-500">答对 ${rA + rB + rC}/30</div>
+          </div>
+        </div>
+        <div class="space-y-2 text-xs text-slate-700 pt-2">
+          <div class="flex justify-between py-1.5 border-b border-slate-100"><span>${EXAM.meta.level === "cet4" ? "新闻报道与长对话" : "长对话与听力篇章"} (1–15)</span><span class="font-mono font-bold">${lAB} / 15</span></div>
+          <div class="flex justify-between py-1.5 border-b border-slate-100"><span>${EXAM.meta.level === "cet4" ? "听力篇章" : "讲座与讲话"} (16–25)</span><span class="font-mono font-bold">${lC} / 10</span></div>
+          <div class="flex justify-between py-1.5 border-b border-slate-100"><span>选词填空 (26–35)</span><span class="font-mono font-bold">${rA} / 10</span></div>
+          <div class="flex justify-between py-1.5 border-b border-slate-100"><span>段落匹配 (36–45)</span><span class="font-mono font-bold">${rB} / 10</span></div>
+          <div class="flex justify-between py-1.5 border-b border-slate-100"><span>仔细阅读 (46–55)</span><span class="font-mono font-bold">${rC} / 10</span></div>
+          <div class="flex justify-between py-1.5 font-semibold text-slate-900"><span>总正确率</span><span class="font-mono">${correctTotal} / 55 (${Math.round(correctTotal/55*100)}%)</span></div>
+        </div>
+      `;
+      document.getElementById("scoreModal").classList.remove("hidden");
+    }
+
+    const wordPopover = document.getElementById("wordPopover");
+    let selectionTimer = 0;
+    let selectingWithMouse = false;
+    let interactingWithPopover = false;
+
+    function lookupWord(spelling) {
+      const word = spelling.toLowerCase().replace(/’/g, "'");
+      const candidates = [word];
+      const suffixes = ["ing", "ed", "es", "s", "ly", "ies", "ied"];
+      for (const suffix of suffixes) {
+        if (!word.endsWith(suffix) || word.length <= suffix.length + 2) continue;
+        const stem = word.slice(0, -suffix.length);
+        if (suffix === "ies" || suffix === "ied") candidates.push(stem + "y");
+        candidates.push(stem, stem + "e");
+        if ((suffix === "ing" || suffix === "ed") && /([b-df-hj-np-tv-z])\1$/.test(stem)) {
+          candidates.push(stem.slice(0, -1));
+        }
+      }
+      const lemma = candidates.find(candidate => Object.hasOwn(DICT, candidate));
+      const [phonetic, meaning] = lemma ? DICT[lemma] : ["", ""];
+      return { word, spelling, lemma, phonetic, meaning };
+    }
+
+    function closeWordPopover() {
+      window.clearTimeout(selectionTimer);
+      state.popWord = null;
+      wordPopover.classList.add("hidden");
+    }
+
+    function showWordPopover(wordInfo, anchor) {
+      state.popWord = wordInfo;
+      document.getElementById("popWord").textContent = wordInfo.spelling;
+      document.getElementById("popPhonetic").textContent = [
+        wordInfo.lemma && wordInfo.lemma !== wordInfo.word ? wordInfo.lemma : "",
+        wordInfo.phonetic
+      ].filter(Boolean).join(" · ");
+      document.getElementById("popMeaning").textContent = wordInfo.meaning || "本地词典暂无释义";
+      document.getElementById("popExternalDict").href = `https://dict.youdao.com/result?word=${encodeURIComponent(wordInfo.word)}&lang=en`;
+      updatePopSaveButton();
+      wordPopover.classList.remove("hidden");
+      const width = wordPopover.offsetWidth;
+      const height = wordPopover.offsetHeight;
+      const left = Math.max(12, Math.min(anchor.left, window.innerWidth - width - 12));
+      const top = anchor.bottom + height + 10 < window.innerHeight
+        ? anchor.bottom + 8
+        : Math.max(12, anchor.top - height - 8);
+      wordPopover.style.left = left + "px";
+      wordPopover.style.top = top + "px";
+    }
+
+    function updatePopSaveButton() {
+      if (!state.popWord) return;
+      const saved = state.vocab.some(v => v.word === state.popWord.word);
+      document.getElementById("popSaveIcon").textContent = saved ? "★" : "☆";
+      document.getElementById("popSaveText").textContent = saved
+        ? (vocabChangesInMemory ? "本次已收藏" : "已收藏")
+        : "收藏生词";
+    }
+
+    function renderVocabList() {
+      const kw = (document.getElementById("vocabSearchInput").value || "").trim().toLowerCase();
+      const list = state.vocab.filter(v => !kw || v.word.toLowerCase().includes(kw) || (v.meaning || "").toLowerCase().includes(kw));
+      const body = document.getElementById("vocabListBody");
+      if (!list.length) {
+        body.innerHTML = '<div class="text-center py-12 text-slate-400 text-sm">暂无收藏生词</div>';
+        return;
+      }
+      body.innerHTML = list.map(v => `
+        <div class="p-3 rounded-xl border border-slate-200 bg-slate-50 flex items-start justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-2">
+              <strong class="text-sm text-slate-900 english-text">${escHtml(v.spelling || v.word)}</strong>
+              ${v.phonetic ? `<span class="text-xs font-mono text-slate-500">${escHtml(v.phonetic)}</span>` : ""}
+            </div>
+            <div class="text-xs text-slate-600 mt-1">${escHtml(v.meaning || "本地词典暂无释义")}</div>
+          </div>
+          <button type="button" data-del-word="${escHtml(v.word)}" class="btn-del-word text-xs text-slate-400 hover:text-rose-600 px-1.5 py-0.5">删除</button>
+        </div>
+      `).join("");
+      body.querySelectorAll(".btn-del-word").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const w = btn.dataset.delWord;
+          refreshVocab();
+          state.vocab = state.vocab.filter(x => x.word !== w);
+          saveVocab();
+          renderVocabList();
+        });
+      });
+    }
+
+    function showSelectedWord() {
+      if (interactingWithPopover) return;
+      const selection = window.getSelection();
+      if (!selection || selection.isCollapsed || !selection.rangeCount) {
+        closeWordPopover();
+        return;
+      }
+      const range = selection.getRangeAt(0);
+      const nodeElement = node => node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement;
+      const start = nodeElement(range.startContainer)?.closest(".english-text");
+      const end = nodeElement(range.endContainer)?.closest(".english-text");
+      const word = selection.toString().trim().match(/^[“"‘'(\[]*([A-Za-z]+(?:['’-][A-Za-z]+)*)[”"’')\].,!?;:]*$/)?.[1];
+      if (!start || start !== end || (!mainEl.contains(start) && !transcriptPanel.contains(start)) ||
+          !word || word.length > 50) {
+        closeWordPopover();
+        return;
+      }
+      const rect = range.getBoundingClientRect();
+      if (!rect.width || rect.bottom <= 0 || rect.top >= window.innerHeight) {
+        closeWordPopover();
+        return;
+      }
+      showWordPopover(lookupWord(word), rect);
+    }
+
+    function queueWordLookup() {
+      window.clearTimeout(selectionTimer);
+      if (!selectingWithMouse && !interactingWithPopover) {
+        selectionTimer = window.setTimeout(showSelectedWord, 120);
+      }
+    }
+
+    document.addEventListener("selectionchange", queueWordLookup);
+    document.addEventListener("pointerdown", event => {
+      interactingWithPopover = wordPopover.contains(event.target);
+      selectingWithMouse = !interactingWithPopover && event.pointerType === "mouse" && event.button === 0;
+      if (!interactingWithPopover) closeWordPopover();
+    });
+    document.addEventListener("pointerup", () => {
+      selectingWithMouse = false;
+      queueWordLookup();
+    });
+    document.addEventListener("pointercancel", () => {
+      selectingWithMouse = false;
+      queueWordLookup();
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") closeWordPopover();
+    });
+    window.addEventListener("scroll", () => {
+      if (state.popWord) closeWordPopover();
+    }, { passive: true, capture: true });
+
+    // Global Controls
+    playPause.addEventListener("click", () => {
+      if (!audioEl.getAttribute("src")) return;
+      if (audioEl.paused) audioEl.play().catch(() => {});
+      else audioEl.pause();
+    });
+    document.getElementById("btnSeekBack").addEventListener("click", () => {
+      audioEl.currentTime = Math.max(0, (audioEl.currentTime || 0) - 5);
+    });
+    document.getElementById("btnSeekFwd").addEventListener("click", () => {
+      audioEl.currentTime = Math.min(audioEl.duration || EXAM?.meta.audioDuration || 0, (audioEl.currentTime || 0) + 5);
+    });
+    document.getElementById("audioProgress").addEventListener("input", (e) => {
+      audioEl.currentTime = Number(e.target.value);
+    });
+    document.getElementById("audioSpeed").addEventListener("change", (e) => {
+      audioEl.playbackRate = Number(e.target.value);
+    });
+    transcriptToggle.addEventListener("click", () => {
+      state.showTranscript = !state.showTranscript;
+      syncAudioBarVisibility();
+      if (!state.showTranscript) closeWordPopover();
+    });
+
+    function playTranscriptLine(target) {
+      const line = target.closest("[data-time]");
+      if (!line || !audioEl.getAttribute("src")) return;
+      audioEl.currentTime = Number(line.dataset.time);
+      audioEl.play().catch(() => {});
+    }
+
+    transcriptPanel.addEventListener("click", event => {
+      if (!window.getSelection()?.toString().trim()) playTranscriptLine(event.target);
+    });
+    transcriptPanel.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        playTranscriptLine(event.target);
+      }
+    });
+    window.addEventListener("pagehide", () => audioEl.pause());
+
+    // Mode switching
+    function startExamTimer() {
+      if (state.examTimerId) clearInterval(state.examTimerId);
+      state.examSecondsLeft = (EXAM?.meta.level === "cet4" ? 120 : 125) * 60;
+      const updateTxt = () => {
+        const m = Math.floor(state.examSecondsLeft / 60);
+        const s = state.examSecondsLeft % 60;
+        document.getElementById("examTimerText").textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+      };
+      updateTxt();
+      state.examTimerId = setInterval(() => {
+        state.examSecondsLeft--;
+        updateTxt();
+        if (state.examSecondsLeft <= 0) submitPaper();
+      }, 1000);
+    }
+
+    document.getElementById("btnModePractice").addEventListener("click", () => {
+      state.mode = "practice";
+      if (state.examTimerId) { clearInterval(state.examTimerId); state.examTimerId = null; }
+      renderAll();
+    });
+    document.getElementById("btnModeExam").addEventListener("click", () => {
+      state.mode = "exam";
+      state.paperSubmitted = false;
+      state.checkedSections = {};
+      startExamTimer();
+      renderAll();
+    });
+
+    document.getElementById("btnViewStep").addEventListener("click", () => { state.view = "step"; renderAll(); });
+    document.getElementById("btnViewLong").addEventListener("click", () => { state.view = "long"; renderAll(); });
+
+    document.getElementById("btnPrevStep").addEventListener("click", () => {
+      const idx = STEPS.findIndex(s => s.key === state.step);
+      if (idx > 0) { state.step = STEPS[idx - 1].key; renderAll(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+    });
+    document.getElementById("btnNextStep").addEventListener("click", () => {
+      const idx = STEPS.findIndex(s => s.key === state.step);
+      if (idx < STEPS.length - 1) { state.step = STEPS[idx + 1].key; renderAll(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+    });
+
+    document.getElementById("btnToggleSheet").addEventListener("click", () => {
+      const d = document.getElementById("answerSheetDrawer");
+      const hidden = d.classList.toggle("hidden");
+      document.getElementById("sheetChevron").textContent = hidden ? "▲" : "▼";
+    });
+
+    // Submit & Reset
+    let confirmCallback = null;
+    function openConfirm(title, desc, cb) {
+      document.getElementById("confirmTitle").textContent = title;
+      document.getElementById("confirmDesc").textContent = desc;
+      confirmCallback = cb;
+      document.getElementById("confirmModal").classList.remove("hidden");
+    }
+    document.getElementById("btnConfirmCancel").addEventListener("click", () => {
+      document.getElementById("confirmModal").classList.add("hidden");
+    });
+    document.getElementById("btnConfirmOk").addEventListener("click", () => {
+      document.getElementById("confirmModal").classList.add("hidden");
+      if (confirmCallback) confirmCallback();
+    });
+
+    document.getElementById("btnSubmitPaper").addEventListener("click", () => {
+      const answered = Object.keys(state.answers).length;
+      if (answered < 55) {
+        openConfirm("确认交卷评分", `当前已完成 ${answered}/55 道客观题，确认现在交卷并查看全套解析吗？`, submitPaper);
+      } else {
+        submitPaper();
+      }
+    });
+
+    document.getElementById("btnResetPaper").addEventListener("click", () => {
+      openConfirm("重置全部作答", "将清空本套试卷已选答案、写作与翻译内容，确定重置吗？", () => {
+        state.answers = {};
+        state.writingText = "";
+        state.transText = "";
+        state.checkedSections = {};
+        state.paperSubmitted = false;
+        state.activeBlank = 26;
+          renderAll();
+      });
+    });
+
+    document.getElementById("btnCloseScore").addEventListener("click", () => document.getElementById("scoreModal").classList.add("hidden"));
+    document.getElementById("btnScoreReview").addEventListener("click", () => document.getElementById("scoreModal").classList.add("hidden"));
+
+    // Popover controls
+    document.getElementById("btnPopClose").addEventListener("click", closeWordPopover);
+    document.getElementById("btnPopSave").addEventListener("click", () => {
+      if (!state.popWord) return;
+      refreshVocab();
+      const idx = state.vocab.findIndex(v => v.word === state.popWord.word);
+      if (idx >= 0) state.vocab.splice(idx, 1);
+      else state.vocab.unshift({ ...state.popWord, addedAt: Date.now() });
+      saveVocab();
+      updatePopSaveButton();
+    });
+
+    // Vocab drawer
+    document.getElementById("btnOpenVocab").addEventListener("click", () => {
+      refreshVocab();
+      renderVocabList();
+      document.getElementById("vocabModal").classList.remove("hidden");
+    });
+    document.getElementById("btnCloseVocab").addEventListener("click", () => document.getElementById("vocabModal").classList.add("hidden"));
+    document.getElementById("vocabSearchInput").addEventListener("input", renderVocabList);
+    window.addEventListener("storage", event => {
+      if (event.key !== VOCAB_KEY && event.key !== null) return;
+      refreshVocab();
+      updatePopSaveButton();
+      if (!document.getElementById("vocabModal").classList.contains("hidden")) renderVocabList();
+    });
+    document.getElementById("btnExportVocab").addEventListener("click", () => {
+      if (!state.vocab.length) return;
+      const text = state.vocab.map(v => `${v.word}\t${v.phonetic || ""}\t${v.meaning}`).join("\n");
+      const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "cet_vocab_book.txt";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    // Settings modal
+    function syncSettingsUI() {
+      document.getElementById("setSplitBtn").className = state.splitLayout ? "px-3 py-1 text-xs font-medium rounded-md bg-blue-600 text-white" : "px-3 py-1 text-xs font-medium rounded-md text-slate-600";
+      document.getElementById("setStackBtn").className = !state.splitLayout ? "px-3 py-1 text-xs font-medium rounded-md bg-blue-600 text-white" : "px-3 py-1 text-xs font-medium rounded-md text-slate-600";
+    }
+    document.getElementById("btnOpenSettings").addEventListener("click", () => {
+      syncSettingsUI();
+      document.getElementById("settingsModal").classList.remove("hidden");
+    });
+    document.getElementById("btnCloseSettings").addEventListener("click", () => document.getElementById("settingsModal").classList.add("hidden"));
+    document.getElementById("setSplitBtn").addEventListener("click", () => { state.splitLayout = true; saveDisplayPreferences(); syncSettingsUI(); renderMainContent(); });
+    document.getElementById("setStackBtn").addEventListener("click", () => { state.splitLayout = false; saveDisplayPreferences(); syncSettingsUI(); renderMainContent(); });
+    document.getElementById("localAudioInput").addEventListener("change", (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      setAudioSource(URL.createObjectURL(f));
+      audioEl.playbackRate = Number(document.getElementById("audioSpeed").value);
+      document.getElementById("settingsModal").classList.add("hidden");
+    });
+
+    // Theme toggle
+    function applyTheme() {
+      document.body.classList.toggle("dark-theme", state.dark);
+      document.getElementById("themeIconSpan").textContent = state.dark ? "☀" : "🌙";
+      document.getElementById("themeTextSpan").textContent = state.dark ? "日间模式" : "夜间模式";
+    }
+    document.getElementById("btnToggleTheme").addEventListener("click", () => {
+      state.dark = !state.dark;
+      applyTheme();
+      saveDisplayPreferences();
+    });
+
+    function resetPaperState() {
+      state.answers = {};
+      state.writingText = "";
+      state.transText = "";
+      state.checkedSections = {};
+      state.paperSubmitted = false;
+      state.showReadZh = {};
+      state.activeBlank = 26;
+      if (state.examTimerId) {
+        clearInterval(state.examTimerId);
+        state.examTimerId = null;
+      }
+      state.examSecondsLeft = (EXAM?.meta.level === "cet4" ? 120 : 125) * 60;
+    }
+
+    const levelSelect = document.getElementById("levelSelect");
+    const paperSelect = document.getElementById("paperSelect");
+    const paperLevel = paper => paper.level || "cet6";
+
+    function filterPapers(level, selectedId) {
+      levelSelect.value = level;
+      const matching = PAPER_LIST.filter(paper => paperLevel(paper) === level);
+      paperSelect.replaceChildren(...matching.map(paper => new Option(paper.label, paper.id)));
+      paperSelect.disabled = !matching.length;
+      if (selectedId) paperSelect.value = selectedId;
+      return paperSelect.value;
+    }
+
+    function showLoadError(label, error, retry) {
+      mainEl.innerHTML = '<div class="max-w-lg mx-auto my-12 p-6 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-sm space-y-2" role="alert">'
+        + '<div class="font-bold">' + label + '</div><div>' + escHtml(error.message)
+        + '</div><button type="button" class="rounded bg-amber-100 px-3 py-2">重试</button></div>';
+      mainEl.querySelector("button").addEventListener("click", retry);
+    }
+
+    async function loadPaper(paperId) {
+      const meta = PAPER_LIST.find(paper => paper.id === paperId);
+      if (!meta) return;
+      const request = ++loadRequest;
+      if (CURRENT_PAPER_ID) {
+        paperProgress.set(CURRENT_PAPER_ID, {
+          answers: state.answers,
+          writingText: state.writingText,
+          transText: state.transText,
+          checkedSections: state.checkedSections
+        });
+      }
+      audioEl.pause();
+      state.showTranscript = false;
+      audioBar.classList.add("hidden");
+      closeWordPopover();
+      mainEl.innerHTML = '<div class="py-20 text-center text-slate-400 text-sm">正在加载试卷数据...</div>';
+      try {
+        const exam = await fetchJSON(meta.file);
+        if (request !== loadRequest) return;
+        if (!exam.meta || !Array.isArray(exam.listening?.sections) || exam.listening.sections.length !== 3 ||
+            !exam.writing || !exam.readingA || !exam.readingB || !Array.isArray(exam.readingC) || !exam.translation) {
+          throw new Error("试卷数据结构不完整");
+        }
+        EXAM = exam;
+        EXAM.meta.level = paperLevel(meta);
+        CURRENT_PAPER_ID = meta.id;
+        try { localStorage.setItem(LAST_PAPER_KEY, CURRENT_PAPER_ID); } catch (e) {}
+        for (const [index, section] of EXAM.listening.sections.entries()) {
+          const step = STEPS[index + 1];
+          step.label = section.title.split(/·|—/).at(-1).trim();
+          step.range = section.subtitle.replace(/^Questions /, "").replace(/ to /i, "–");
+        }
+        indexPaper();
+        resetPaperState();
+        Object.assign(state, paperProgress.get(meta.id));
+        if (state.mode === "exam") startExamTimer();
+        document.title = "四六级真题训练系统 · " + meta.label;
+        document.getElementById("scoreModalTitle").textContent = "四六级成绩报告 · " + meta.label;
+
+        const audioSrc = EXAM.meta.audioUrl || meta.audio;
+        setAudioSource(audioSrc ? paperURL(audioSrc) : "");
+        audioEl.playbackRate = Number(document.getElementById("audioSpeed").value);
+        document.getElementById("audioProgress").max = EXAM.meta.audioDuration || 0;
+        document.getElementById("audioProgress").value = 0;
+        document.getElementById("audioCurTime").textContent = "00:00";
+        document.getElementById("audioDurTime").textContent = fmtTime(EXAM.meta.audioDuration);
+        document.getElementById("vocabCountBadge").textContent = String(state.vocab.length);
+        renderListeningTranscript();
+        renderAll();
+      } catch (error) {
+        if (request === loadRequest) showLoadError("无法加载试卷", error, () => loadPaper(paperId));
+      }
+    }
+
+    levelSelect.addEventListener("change", () => loadPaper(filterPapers(levelSelect.value)));
+    paperSelect.addEventListener("change", () => loadPaper(paperSelect.value));
+
+    async function bootstrap() {
+      loadDisplayPreferences();
+      applyTheme();
+      refreshVocab();
+      fetchJSON("data/dict.json").then(dict => {
+        DICT = dict;
+        if (state.popWord) showSelectedWord();
+      }).catch(console.warn);
+      try {
+        PAPER_LIST = await fetchJSON("data/papers/index.json");
+        if (!Array.isArray(PAPER_LIST) || !PAPER_LIST.length) throw new Error("题库索引为空");
+        const params = new URLSearchParams(location.search);
+        let savedPaper = "";
+        try { savedPaper = localStorage.getItem(LAST_PAPER_KEY) || ""; } catch (e) {}
+        const paper = PAPER_LIST.find(p => p.id === params.get("paper"))
+          || PAPER_LIST.find(p => p.id === savedPaper) || PAPER_LIST[0];
+        levelSelect.disabled = new Set(PAPER_LIST.map(paperLevel)).size < 2;
+        await loadPaper(filterPapers(paperLevel(paper), paper.id));
+      } catch (error) {
+        paperSelect.replaceChildren(new Option("题库加载失败", ""));
+        showLoadError("无法加载题库索引", error, bootstrap);
+      }
+    }
+
+    bootstrap();
+  })();
+  </script>
+</body>
+</html>

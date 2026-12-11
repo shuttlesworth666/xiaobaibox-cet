@@ -1,0 +1,18 @@
+[
+  {
+    "id": "cet4-demo-set1",
+    "year": "原创示例",
+    "label": "四级原创示例 · 第1套",
+    "file": "data/papers/cet4-demo-set1.json",
+    "audio": "",
+    "level": "cet4"
+  },
+  {
+    "id": "cet6-demo-set1",
+    "year": "原创示例",
+    "label": "六级原创示例 · 第1套",
+    "file": "data/papers/cet6-demo-set1.json",
+    "audio": "",
+    "level": "cet6"
+  }
+]
