@@ -1,0 +1,998 @@
+{
+  "meta": {
+    "id": "cet6-demo-set1",
+    "level": "cet6",
+    "title": "六级原创示例 · 第1套",
+    "shortTitle": "六级原创示例 · 第1套",
+    "audioDuration": 0,
+    "totalQuestions": 55,
+    "audioUrl": "",
+    "demo": true
+  },
+  "writing": {
+    "directions": "Write 150–200 words on how students can help look after a shared library. Give specific examples.",
+    "starter": "",
+    "analysis": "先说明公共图书馆为何需要共同维护，再用安静、有序借还和及时报修等具体习惯支持观点，最后回扣这些小事对其他访客的价值。",
+    "modelEssay": [
+      "A library is a shared space, so the comfort of one visitor depends partly on the habits of everyone else. Small actions, such as putting a chair back in place or stepping outside to make a call, can make an ordinary afternoon of study easier for many people.",
+      "I would suggest three habits. First, keep noise to a level that lets others read. Second, leave desks clean and return borrowed items on time. Finally, report a broken lamp or a missing sign to staff. These steps take little time, but they keep the space in working condition. They also make it easier for the next visitor to get started.",
+      "A quiet and welcoming library is built by how people use it every day. If we look after shared spaces with the same care we give our own rooms, more people can rely on them to learn, work and rest."
+    ],
+    "modelTranslation": [
+      "图书馆是公共空间，因此访客的舒适程度也取决于他人的习惯。把椅子放回原位、到门外打电话等小事，可以让许多人的学习更顺利。",
+      "我建议养成三个习惯：保持安静，保持桌面清洁并按期归还借用物品，以及及时向员工报告坏灯或缺少的指示牌。这些不花多少时间，却能保持空间可用，让后来的访客更容易开始学习。",
+      "安静友好的图书馆靠大家每天共同维护。如果像爱护自己的房间一样爱护公共空间，便会有更多人可以安心在这里学习、工作和休息。"
+    ],
+    "vocab": [
+      [
+        "shared space",
+        "公共空间"
+      ],
+      [
+        "rely on",
+        "依靠"
+      ],
+      [
+        "working condition",
+        "可使用状态"
+      ]
+    ]
+  },
+  "listening": {
+    "sections": [
+      {
+        "id": "listA",
+        "stepKey": "listA",
+        "title": "Section A · 长对话",
+        "subtitle": "Questions 1 to 8",
+        "directions": "This original example includes transcripts. Use the listening text to review each item.",
+        "groups": [
+          {
+            "id": "listA-1",
+            "label": "练习 1",
+            "qRange": "Questions 1 to 4",
+            "start": null,
+            "end": null,
+            "transcript": [
+              {
+                "t": null,
+                "speaker": "W",
+                "en": "I booked Room 204 for our group meeting, but the projector is broken. Can we move to Room 208 at the same time?",
+                "zh": "我预订了204室开小组会，但投影仪坏了。我们能同一时间换到208室吗？"
+              },
+              {
+                "t": null,
+                "speaker": "M",
+                "en": "Room 208 is free only after three. We could meet in the study lounge at two and use my laptop.",
+                "zh": "208室三点后才空出来。我们可以两点在自习休息区碰面，用我的笔记本。"
+              },
+              {
+                "t": null,
+                "speaker": "W",
+                "en": "That works. I'll tell the group where to go. Please bring the slides on a USB drive.",
+                "zh": "可以。我来通知大家地点。请用U盘带上幻灯片。"
+              }
+            ],
+            "questions": [
+              {
+                "num": 1,
+                "stem": "Why do the speakers need a different meeting place?",
+                "options": [
+                  "A) They have too many guests.",
+                  "B) The original room is too cold.",
+                  "C) They forgot to reserve a room.",
+                  "D) A projector is broken."
+                ],
+                "answer": "D",
+                "explanation": "定位原文可知：A projector is broken."
+              },
+              {
+                "num": 2,
+                "stem": "When is Room 208 available?",
+                "options": [
+                  "A) At one o'clock.",
+                  "B) Only the next morning.",
+                  "C) After three.",
+                  "D) Before two."
+                ],
+                "answer": "C",
+                "explanation": "定位原文可知：After three."
+              },
+              {
+                "num": 3,
+                "stem": "Where will the group meet?",
+                "options": [
+                  "A) In the computer lab.",
+                  "B) In the study lounge.",
+                  "C) In Room 204.",
+                  "D) In Room 208."
+                ],
+                "answer": "B",
+                "explanation": "定位原文可知：In the study lounge."
+              },
+              {
+                "num": 4,
+                "stem": "What will the man bring?",
+                "options": [
+                  "A) An attendance sheet.",
+                  "B) A laptop and the slides.",
+                  "C) A new projector.",
+                  "D) A printed map."
+                ],
+                "answer": "B",
+                "explanation": "定位原文可知：A laptop and the slides."
+              }
+            ]
+          },
+          {
+            "id": "listA-2",
+            "label": "练习 2",
+            "qRange": "Questions 5 to 8",
+            "start": null,
+            "end": null,
+            "transcript": [
+              {
+                "t": null,
+                "speaker": "M",
+                "en": "Can you swap next Saturday's repair-cafe shift with me? I need to attend a family lunch.",
+                "zh": "你能和我换下周六维修咖啡馆的班吗？我得参加家庭午餐。"
+              },
+              {
+                "t": null,
+                "speaker": "W",
+                "en": "I can take Saturday if you cover my Sunday shift. We also need to tell Rosa before Thursday evening.",
+                "zh": "如果你替我上周日的班，我就能上周六的。我们还得在周四晚上前告诉罗莎。"
+              },
+              {
+                "t": null,
+                "speaker": "M",
+                "en": "Agreed. I'll email her tonight. Are we still short of bicycle tools?",
+                "zh": "成交。我今晚给她发邮件。我们还缺修自行车的工具吗？"
+              },
+              {
+                "t": null,
+                "speaker": "W",
+                "en": "No. What we need now is someone who can mend jackets.",
+                "zh": "不缺。我们现在需要会补夹克的人。"
+              }
+            ],
+            "questions": [
+              {
+                "num": 5,
+                "stem": "Why does the man want to swap shifts?",
+                "options": [
+                  "A) He has a family lunch.",
+                  "B) He plans to fix his own bicycle.",
+                  "C) He has a class on Sunday.",
+                  "D) He wants to meet Rosa."
+                ],
+                "answer": "A",
+                "explanation": "定位原文可知：He has a family lunch."
+              },
+              {
+                "num": 6,
+                "stem": "Which shift will the man take?",
+                "options": [
+                  "A) Thursday evening's shift.",
+                  "B) His usual Saturday shift.",
+                  "C) Both weekend shifts.",
+                  "D) Sunday's shift."
+                ],
+                "answer": "D",
+                "explanation": "定位原文可知：Sunday's shift."
+              },
+              {
+                "num": 7,
+                "stem": "How will the man contact Rosa?",
+                "options": [
+                  "A) By phone.",
+                  "B) In person at lunch.",
+                  "C) By email.",
+                  "D) By letter."
+                ],
+                "answer": "C",
+                "explanation": "定位原文可知：By email."
+              },
+              {
+                "num": 8,
+                "stem": "Which skill is the repair cafe short of?",
+                "options": [
+                  "A) Cooking lunch.",
+                  "B) Managing email accounts.",
+                  "C) Mending clothes.",
+                  "D) Repairing bicycle wheels."
+                ],
+                "answer": "C",
+                "explanation": "定位原文可知：Mending clothes."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "listB",
+        "stepKey": "listB",
+        "title": "Section B · 听力篇章",
+        "subtitle": "Questions 9 to 15",
+        "directions": "This original example includes transcripts. Use the listening text to review each item.",
+        "groups": [
+          {
+            "id": "listB-1",
+            "label": "练习 1",
+            "qRange": "Questions 9 to 11",
+            "start": null,
+            "end": null,
+            "transcript": [
+              {
+                "t": null,
+                "speaker": "",
+                "en": "The city museum is testing a quiet hour on Saturday. From eight to nine, staff will turn off background music and limit the number of visitors. Entry costs the same as usual, but tickets must be booked in advance.",
+                "zh": "市博物馆将在星期六试行安静时段。八点到九点，工作人员会关闭背景音乐并限制访客人数。票价照旧，但门票须提前预订。"
+              }
+            ],
+            "questions": [
+              {
+                "num": 9,
+                "stem": "What will staff turn off during the quiet hour?",
+                "options": [
+                  "A) The air conditioning.",
+                  "B) Background music.",
+                  "C) The main lights.",
+                  "D) The ticket machines."
+                ],
+                "answer": "B",
+                "explanation": "定位原文可知：Background music."
+              },
+              {
+                "num": 10,
+                "stem": "What must visitors do before they arrive?",
+                "options": [
+                  "A) Book their tickets.",
+                  "B) Pay an extra fee.",
+                  "C) Bring headphones.",
+                  "D) Write a guest review."
+                ],
+                "answer": "A",
+                "explanation": "定位原文可知：Book their tickets."
+              },
+              {
+                "num": 11,
+                "stem": "When does the quiet hour end?",
+                "options": [
+                  "A) At eight.",
+                  "B) At ten.",
+                  "C) At noon.",
+                  "D) At nine."
+                ],
+                "answer": "D",
+                "explanation": "定位原文可知：At nine."
+              }
+            ]
+          },
+          {
+            "id": "listB-2",
+            "label": "练习 2",
+            "qRange": "Questions 12 to 15",
+            "start": null,
+            "end": null,
+            "transcript": [
+              {
+                "t": null,
+                "speaker": "",
+                "en": "The station cafe began serving breakfast an hour earlier during winter. The owner tested the change for two weeks. Customers bought more tea, but sales of sandwiches stayed the same. The owner decided to keep the early opening on weekdays only.",
+                "zh": "车站咖啡馆在冬季提前一小时提供早餐。店主试行了两周。顾客买的茶更多了，但三明治销量没有变化。店主决定只在工作日保留提前营业。"
+              }
+            ],
+            "questions": [
+              {
+                "num": 12,
+                "stem": "In which season did the cafe change its hours?",
+                "options": [
+                  "A) Summer.",
+                  "B) Spring.",
+                  "C) Autumn.",
+                  "D) Winter."
+                ],
+                "answer": "D",
+                "explanation": "定位原文可知：Winter."
+              },
+              {
+                "num": 13,
+                "stem": "How long did the owner run the test?",
+                "options": [
+                  "A) One month.",
+                  "B) Three days.",
+                  "C) Two weeks.",
+                  "D) Four weeks."
+                ],
+                "answer": "C",
+                "explanation": "定位原文可知：Two weeks."
+              },
+              {
+                "num": 14,
+                "stem": "What did customers buy more of?",
+                "options": [
+                  "A) Coffee.",
+                  "B) Tea.",
+                  "C) Sandwiches.",
+                  "D) Cakes."
+                ],
+                "answer": "B",
+                "explanation": "定位原文可知：Tea."
+              },
+              {
+                "num": 15,
+                "stem": "When will the cafe keep the earlier hours?",
+                "options": [
+                  "A) On weekdays.",
+                  "B) On weekends only.",
+                  "C) Every Sunday.",
+                  "D) Every day of the week."
+                ],
+                "answer": "A",
+                "explanation": "定位原文可知：On weekdays."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "listC",
+        "stepKey": "listC",
+        "title": "Section C · 讲话",
+        "subtitle": "Questions 16 to 25",
+        "directions": "This original example includes transcripts. Use the listening text to review each item.",
+        "groups": [
+          {
+            "id": "listC-1",
+            "label": "练习 1",
+            "qRange": "Questions 16 to 18",
+            "start": null,
+            "end": null,
+            "transcript": [
+              {
+                "t": null,
+                "speaker": "",
+                "en": "When residents tested new signs in an apartment building, they made a surprising choice. Most preferred signs with arrows and room numbers over detailed floor plans. The building manager replaced only the signs at confusing corners and left the others in place.",
+                "zh": "居民试用公寓楼的新指示牌时，作出了一个令人意外的选择。多数人更喜欢带箭头和房号的指示牌，而不喜欢详细平面图。楼管只更换了容易走错的拐角处的牌子，保留了其他的。"
+              }
+            ],
+            "questions": [
+              {
+                "num": 16,
+                "stem": "Which kind of sign did most residents prefer?",
+                "options": [
+                  "A) Arrows paired with room numbers.",
+                  "B) Detailed floor plans.",
+                  "C) Signs with photographs.",
+                  "D) Signs with no numbers."
+                ],
+                "answer": "A",
+                "explanation": "定位原文可知：Arrows paired with room numbers."
+              },
+              {
+                "num": 17,
+                "stem": "Which signs were replaced?",
+                "options": [
+                  "A) Every sign in the building.",
+                  "B) Only signs inside apartments.",
+                  "C) Only those outside the building.",
+                  "D) The ones at confusing corners."
+                ],
+                "answer": "D",
+                "explanation": "定位原文可知：The ones at confusing corners."
+              },
+              {
+                "num": 18,
+                "stem": "Who tested the signs?",
+                "options": [
+                  "A) Visitors from another city.",
+                  "B) The police.",
+                  "C) People who live in the building.",
+                  "D) Professional map makers."
+                ],
+                "answer": "C",
+                "explanation": "定位原文可知：People who live in the building."
+              }
+            ]
+          },
+          {
+            "id": "listC-2",
+            "label": "练习 2",
+            "qRange": "Questions 19 to 21",
+            "start": null,
+            "end": null,
+            "transcript": [
+              {
+                "t": null,
+                "speaker": "",
+                "en": "A school compared two ways of reminding pupils to drink water. A message sent at noon changed little. Placing a refill jug next to the sports field made a larger difference. The staff concluded that convenience mattered more than a second reminder.",
+                "zh": "一所学校比较了两种提醒学生喝水的方法。中午发送消息几乎没有影响，把补水壶放在运动场旁则更有效。工作人员认为，方便比多发一条提醒更重要。"
+              }
+            ],
+            "questions": [
+              {
+                "num": 19,
+                "stem": "Which change had a greater effect?",
+                "options": [
+                  "A) Handing out paper reminders.",
+                  "B) Putting a refill jug beside the sports field.",
+                  "C) Sending a second message.",
+                  "D) Adding more sports classes."
+                ],
+                "answer": "B",
+                "explanation": "定位原文可知：Putting a refill jug beside the sports field."
+              },
+              {
+                "num": 20,
+                "stem": "When was the first reminder sent?",
+                "options": [
+                  "A) After school.",
+                  "B) At noon.",
+                  "C) Before breakfast.",
+                  "D) During the evening."
+                ],
+                "answer": "B",
+                "explanation": "定位原文可知：At noon."
+              },
+              {
+                "num": 21,
+                "stem": "What did the staff emphasize?",
+                "options": [
+                  "A) Making water easy to reach.",
+                  "B) Buying better sports equipment.",
+                  "C) Making reminders longer.",
+                  "D) Removing all drinking water."
+                ],
+                "answer": "A",
+                "explanation": "定位原文可知：Making water easy to reach."
+              }
+            ]
+          },
+          {
+            "id": "listC-3",
+            "label": "练习 3",
+            "qRange": "Questions 22 to 25",
+            "start": null,
+            "end": null,
+            "transcript": [
+              {
+                "t": null,
+                "speaker": "",
+                "en": "In a short study, volunteers tried a walking route in pairs. One person followed an app, while the other used a paper card with landmarks. Both groups arrived, but those using the card remembered more landmarks afterward. The researchers plan to repeat the test in an area unfamiliar to all volunteers.",
+                "zh": "在一项短期研究中，志愿者两人一组尝试一条步行路线。一人用应用程序，另一人用标有地标的纸卡。两组都到达了目的地，但使用纸卡的人事后记住了更多地标。研究人员计划在所有志愿者都不熟悉的区域重做测试。"
+              }
+            ],
+            "questions": [
+              {
+                "num": 22,
+                "stem": "Who remembered more landmarks?",
+                "options": [
+                  "A) The volunteers who used the app.",
+                  "B) People who did not walk the route.",
+                  "C) The people collecting the cards.",
+                  "D) The volunteers who used paper cards."
+                ],
+                "answer": "D",
+                "explanation": "定位原文可知：The volunteers who used paper cards."
+              },
+              {
+                "num": 23,
+                "stem": "Did both groups reach the destination?",
+                "options": [
+                  "A) Only the card users did.",
+                  "B) Neither group did.",
+                  "C) Yes, both groups did.",
+                  "D) Only the app users did."
+                ],
+                "answer": "C",
+                "explanation": "定位原文可知：Yes, both groups did."
+              },
+              {
+                "num": 24,
+                "stem": "What will the researchers change in the next test?",
+                "options": [
+                  "A) They will remove every landmark.",
+                  "B) They will give participants more time.",
+                  "C) They will choose an unfamiliar area.",
+                  "D) They will test indoors."
+                ],
+                "answer": "C",
+                "explanation": "定位原文可知：They will choose an unfamiliar area."
+              },
+              {
+                "num": 25,
+                "stem": "How did the volunteers set out?",
+                "options": [
+                  "A) All as a single group.",
+                  "B) In pairs.",
+                  "C) In groups of five.",
+                  "D) One by one."
+                ],
+                "answer": "B",
+                "explanation": "定位原文可知：In pairs."
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "readingA": {
+    "directions": "Fill each blank using one word from the word bank. Use each word at most once.",
+    "paragraphs": [
+      "A neighborhood reading room introduced a booking form. The form was deliberately {{26}}: visitors only entered a name and a date. Staff could {{27}} opening hours when a volunteer was away, and the printed {{28}} showed the new hours.",
+      "Although most visitors could {{29}} the form on their phones, a paper {{30}} was kept at the door. A one-page {{31}} explained the process. The room kept a {{32}} key at the nearby shop, so a missing key would not stop it from opening.",
+      "Staff also began to {{33}} cancelled bookings. The records provided {{34}} that late cancellations were rare. Keeping the system small helped {{35}} the time volunteers spent answering questions."
+    ],
+    "translation": [
+      "一家社区阅览室推出了预约表单。表单特意做得很简单，访客只填姓名和日期。志愿者缺席时，工作人员可以调整开放时间，印制的时间表会显示最新安排。",
+      "多数访客可以用手机访问表单，门口也保留了纸质选项。一页指南解释了操作流程。阅览室在附近商店留了一把备用钥匙，以免钥匙丢失影响开放。",
+      "工作人员还开始记录取消预约的情况。这些记录说明临时取消并不多见。保持系统简单减少了志愿者答疑所花的时间。"
+    ],
+    "wordBank": [
+      {
+        "letter": "A",
+        "word": "access",
+        "pos": "v.",
+        "meaning": "访问"
+      },
+      {
+        "letter": "B",
+        "word": "adjust",
+        "pos": "v.",
+        "meaning": "调整"
+      },
+      {
+        "letter": "C",
+        "word": "delay",
+        "pos": "n./v.",
+        "meaning": "延误"
+      },
+      {
+        "letter": "D",
+        "word": "evidence",
+        "pos": "n.",
+        "meaning": "证据"
+      },
+      {
+        "letter": "E",
+        "word": "flexible",
+        "pos": "adj.",
+        "meaning": "灵活的"
+      },
+      {
+        "letter": "F",
+        "word": "guide",
+        "pos": "n.",
+        "meaning": "指南"
+      },
+      {
+        "letter": "G",
+        "word": "improve",
+        "pos": "v.",
+        "meaning": "改善"
+      },
+      {
+        "letter": "H",
+        "word": "notice",
+        "pos": "v.",
+        "meaning": "注意到"
+      },
+      {
+        "letter": "I",
+        "word": "option",
+        "pos": "n.",
+        "meaning": "选项"
+      },
+      {
+        "letter": "J",
+        "word": "reduce",
+        "pos": "v.",
+        "meaning": "减少"
+      },
+      {
+        "letter": "K",
+        "word": "reliable",
+        "pos": "adj.",
+        "meaning": "可靠的"
+      },
+      {
+        "letter": "L",
+        "word": "schedule",
+        "pos": "n.",
+        "meaning": "时间表"
+      },
+      {
+        "letter": "M",
+        "word": "simple",
+        "pos": "adj.",
+        "meaning": "简单的"
+      },
+      {
+        "letter": "N",
+        "word": "spare",
+        "pos": "adj.",
+        "meaning": "备用的"
+      },
+      {
+        "letter": "O",
+        "word": "track",
+        "pos": "v.",
+        "meaning": "追踪"
+      }
+    ],
+    "questions": [
+      {
+        "num": 26,
+        "word": "simple",
+        "answer": "M",
+        "explanation": "冒号后的内容说明表格只含姓名与日期，形容词 simple 表示简单。"
+      },
+      {
+        "num": 27,
+        "word": "adjust",
+        "answer": "B",
+        "explanation": "情态动词 could 后接原形，adjust opening hours 的意思是调整营业时间。"
+      },
+      {
+        "num": 28,
+        "word": "schedule",
+        "answer": "L",
+        "explanation": "安排开放时间的纸质文件是 schedule，即时间表。"
+      },
+      {
+        "num": 29,
+        "word": "access",
+        "answer": "A",
+        "explanation": "access the form 表示访问表单，符合在手机上使用的语境。"
+      },
+      {
+        "num": 30,
+        "word": "option",
+        "answer": "I",
+        "explanation": "纸质表格是替代选择，option 表示选项。"
+      },
+      {
+        "num": 31,
+        "word": "guide",
+        "answer": "F",
+        "explanation": "解释操作流程的单页材料是 guide，即指南。"
+      },
+      {
+        "num": 32,
+        "word": "spare",
+        "answer": "N",
+        "explanation": "主钥匙丢失时可用备用钥匙，spare 表示备用的。"
+      },
+      {
+        "num": 33,
+        "word": "track",
+        "answer": "O",
+        "explanation": "持续记录取消预约的情况用 track 表达。"
+      },
+      {
+        "num": 34,
+        "word": "evidence",
+        "answer": "D",
+        "explanation": "后文结论以记录为依据，evidence 表示证据。"
+      },
+      {
+        "num": 35,
+        "word": "reduce",
+        "answer": "J",
+        "explanation": "系统简化后减少答疑用时，reduce 表示减少。"
+      }
+    ]
+  },
+  "readingB": {
+    "directions": "Match each statement to the paragraph containing the relevant information.",
+    "title": "Small Changes in Shared Places",
+    "paragraphs": [
+      {
+        "letter": "A",
+        "en": "A phone stand at the service desk used to disappear every week. The staff marked its place with tape. Fewer people put it away in the wrong drawer.",
+        "zh": "服务台的手机支架原来每周都会不见。员工用胶带标出了它的位置，之后放错抽屉的人少了。"
+      },
+      {
+        "letter": "B",
+        "en": "The map outside the park left out minor paths. It kept the toilets, exits and main routes. Visitors could make a decision without studying every detail.",
+        "zh": "公园外的地图省略了小路，保留了厕所、出口和主路。游客无需研究每个细节就能作决定。"
+      },
+      {
+        "letter": "C",
+        "en": "The council opened a feedback desk from six to seven in the evening. Workers who could not attend in the afternoon finally had a chance to speak.",
+        "zh": "社区议事会把反馈台开放时间放在晚上六点至七点。下午无法到场的上班族终于能提出意见。"
+      },
+      {
+        "letter": "D",
+        "en": "The cycling club borrowed a room from a bakery while its usual hall was being repaired. It returned to the hall when the work finished.",
+        "zh": "自行车俱乐部常用大厅维修时临时借用了面包店的房间，维修完成后便返回原大厅。"
+      },
+      {
+        "letter": "E",
+        "en": "The craft group used to order all supplies at once. It tried ordering only what was needed for the next meeting and found that less material went to waste.",
+        "zh": "手工小组过去一次订齐材料。改为只订下次活动需要的量之后，浪费减少了。"
+      },
+      {
+        "letter": "F",
+        "en": "Two shops shared the cost of a noticeboard on their street. The board had one side for job advertisements and one for local events.",
+        "zh": "两家店共同承担了街边告示板的费用。告示板一面贴招聘，一面贴本地活动。"
+      },
+      {
+        "letter": "G",
+        "en": "The museum put its largest exhibits on the ground floor. People using wheelchairs could now see them without waiting for the lift.",
+        "zh": "博物馆把主要展品移到一层。使用轮椅的访客无需等电梯就能参观。"
+      },
+      {
+        "letter": "H",
+        "en": "A parent could collect a workshop ticket for a child on the school website. A second copy was also available at the door for anyone who left it at home.",
+        "zh": "家长可以在学校网站上为孩子领取工作坊入场券。忘带入场券的人也能在门口拿到副本。"
+      },
+      {
+        "letter": "I",
+        "en": "The organizers announced that the village concert would go ahead in light rain. If a storm was expected, they would move it to the sports hall.",
+        "zh": "组织者宣布，小雨时村庄音乐会照常举行；若预计有暴风雨，则改到体育馆。"
+      },
+      {
+        "letter": "J",
+        "en": "The repair club asked volunteers to bring an object they had failed to fix. Talking about unsuccessful repairs helped new members avoid the same mistakes.",
+        "zh": "维修小组请志愿者带上没能修好的物品。交流失败经验帮助新成员避开相同错误。"
+      }
+    ],
+    "questions": [
+      {
+        "num": 36,
+        "statement": "An evening schedule allowed more working people to give feedback.",
+        "answer": "C",
+        "explanation": "定位 C 段。社区议事会把反馈台开放时间放在晚上六点至七点。下午无法到场的上班族终于能提出意见。"
+      },
+      {
+        "num": 37,
+        "statement": "A backup venue was available in case the weather got much worse.",
+        "answer": "I",
+        "explanation": "定位 I 段。组织者宣布，小雨时村庄音乐会照常举行；若预计有暴风雨，则改到体育馆。"
+      },
+      {
+        "num": 38,
+        "statement": "Smaller orders helped a group waste less material.",
+        "answer": "E",
+        "explanation": "定位 E 段。手工小组过去一次订齐材料。改为只订下次活动需要的量之后，浪费减少了。"
+      },
+      {
+        "num": 39,
+        "statement": "A visual mark helped people return a shared item to the right spot.",
+        "answer": "A",
+        "explanation": "定位 A 段。服务台的手机支架原来每周都会不见。员工用胶带标出了它的位置，之后放错抽屉的人少了。"
+      },
+      {
+        "num": 40,
+        "statement": "Moving exhibits improved access for some visitors.",
+        "answer": "G",
+        "explanation": "定位 G 段。博物馆把主要展品移到一层。使用轮椅的访客无需等电梯就能参观。"
+      },
+      {
+        "num": 41,
+        "statement": "A club temporarily used space provided by a local business.",
+        "answer": "D",
+        "explanation": "定位 D 段。自行车俱乐部常用大厅维修时临时借用了面包店的房间，维修完成后便返回原大厅。"
+      },
+      {
+        "num": 42,
+        "statement": "A map became easier to use after the minor paths were removed.",
+        "answer": "B",
+        "explanation": "定位 B 段。公园外的地图省略了小路，保留了厕所、出口和主路。游客无需研究每个细节就能作决定。"
+      },
+      {
+        "num": 43,
+        "statement": "Discussing failures was used as a way to teach beginners.",
+        "answer": "J",
+        "explanation": "定位 J 段。维修小组请志愿者带上没能修好的物品。交流失败经验帮助新成员避开相同错误。"
+      },
+      {
+        "num": 44,
+        "statement": "Visitors could still get a copy of a ticket if they forgot their own.",
+        "answer": "H",
+        "explanation": "定位 H 段。家长可以在学校网站上为孩子领取工作坊入场券。忘带入场券的人也能在门口拿到副本。"
+      },
+      {
+        "num": 45,
+        "statement": "Two businesses paid for a public display together.",
+        "answer": "F",
+        "explanation": "定位 F 段。两家店共同承担了街边告示板的费用。告示板一面贴招聘，一面贴本地活动。"
+      }
+    ]
+  },
+  "readingC": [
+    {
+      "id": "rc1",
+      "stepKey": "rc1",
+      "title": "Passage 1",
+      "qRange": "Questions 46 to 50",
+      "directions": "Read the passage and choose the best answer for each question.",
+      "paragraphs": [
+        {
+          "en": "Mira kept a small tool cupboard for the residents of her building. At first she asked everyone to sign a long form with their name, flat number and intended use. Few people borrowed anything.",
+          "zh": "米拉在楼里为住户管理一个小工具柜。起初，她要求借用者填写姓名、房号和用途等详细表格，结果借用工具的人很少。"
+        },
+        {
+          "en": "She reduced the form to two fields: the tool and the date it was due back. Borrowing increased, and almost all tools came back on time. The one exception was a drill that had already been damaged.",
+          "zh": "她将表格简化为两项：借用的工具和应归还日期。借用增加，几乎所有工具都按期归还。唯一例外是一把事先已损坏的电钻。"
+        },
+        {
+          "en": "She did not conclude that rules were useless. A list of tools made it possible to tell what was missing, and a due date reminded borrowers when someone else might need an item.",
+          "zh": "她并未得出规则无用的结论。工具清单能让人判断缺失的物品，归还日期也会提醒借用者何时可能有其他人需要它。"
+        },
+        {
+          "en": "Mira now checks the cupboard on Fridays. She plans to keep the simple form and deal with specific problems only if they recur.",
+          "zh": "米拉现在每周五检查工具柜。她打算沿用简单表格，只处理反复出现的具体问题。"
+        }
+      ],
+      "questions": [
+        {
+          "num": 46,
+          "stem": "What was the result of the first form?",
+          "options": [
+            "A) The cupboard became full.",
+            "B) Few people borrowed tools.",
+            "C) Most people returned tools late.",
+            "D) Residents requested more drills."
+          ],
+          "answer": "B",
+          "explanation": "定位原文可知：Few people borrowed tools."
+        },
+        {
+          "num": 47,
+          "stem": "How many fields were in the revised form?",
+          "options": [
+            "A) Two.",
+            "B) One.",
+            "C) Three.",
+            "D) Four."
+          ],
+          "answer": "A",
+          "explanation": "定位原文可知：Two."
+        },
+        {
+          "num": 48,
+          "stem": "Which item was an exception to the return pattern?",
+          "options": [
+            "A) A damaged drill.",
+            "B) A spare hammer.",
+            "C) An empty toolbox.",
+            "D) A measuring tape."
+          ],
+          "answer": "A",
+          "explanation": "定位原文可知：A damaged drill."
+        },
+        {
+          "num": 49,
+          "stem": "Why keep a due date?",
+          "options": [
+            "A) It increases the number of forms.",
+            "B) It shows who owns every tool.",
+            "C) It removes the need to count items.",
+            "D) It reminds borrowers when others may need an item."
+          ],
+          "answer": "D",
+          "explanation": "定位原文可知：It reminds borrowers when others may need an item."
+        },
+        {
+          "num": 50,
+          "stem": "What does Mira intend to do?",
+          "options": [
+            "A) Close the cupboard on Fridays.",
+            "B) Buy new tools every week.",
+            "C) Keep the short form and address repeated issues.",
+            "D) Restore the old form."
+          ],
+          "answer": "C",
+          "explanation": "定位原文可知：Keep the short form and address repeated issues."
+        }
+      ]
+    },
+    {
+      "id": "rc2",
+      "stepKey": "rc2",
+      "title": "Passage 2",
+      "qRange": "Questions 51 to 55",
+      "directions": "Read the passage and choose the best answer for each question.",
+      "paragraphs": [
+        {
+          "en": "For years, notices at a small railway station were printed on white paper. In the evening, passengers often mistook temporary platform notices for the permanent timetable.",
+          "zh": "多年间，小火车站的通知都用白纸打印。晚上，旅客常把临时站台通知误当成固定时刻表。"
+        },
+        {
+          "en": "A porter suggested printing temporary notices on orange paper. The timetable could stay white. After a two-week trial, substantially fewer passengers asked whether a train had changed platforms.",
+          "zh": "一位行李员建议用橙色纸打印临时通知，时刻表仍用白纸。两周试行后，询问列车是否更换站台的旅客明显少了。"
+        },
+        {
+          "en": "The manager considered using a different color for every type of announcement. Colleagues pointed out that too many colors would create a new problem: people would have to remember a complicated code.",
+          "zh": "经理考虑给每类通知使用一种不同颜色。同事指出颜色太多会有新问题：乘客必须记住复杂的颜色规则。"
+        },
+        {
+          "en": "The station kept one main distinction and added the word 'temporary' in large type. Clear writing was especially valuable to anyone who could not easily tell the colors apart.",
+          "zh": "车站保留了一项主要区别，并用大字标上“临时”。清晰的文字对难以分辨颜色的人尤其有帮助。"
+        }
+      ],
+      "questions": [
+        {
+          "num": 51,
+          "stem": "What confused passengers originally?",
+          "options": [
+            "A) The lights were always off.",
+            "B) Two types of notice were both printed on white paper.",
+            "C) The station had no timetable.",
+            "D) The orange paper was too bright."
+          ],
+          "answer": "B",
+          "explanation": "定位原文可知：Two types of notice were both printed on white paper."
+        },
+        {
+          "num": 52,
+          "stem": "Who suggested changing the paper color?",
+          "options": [
+            "A) A train driver.",
+            "B) A porter.",
+            "C) The station manager.",
+            "D) A passenger."
+          ],
+          "answer": "B",
+          "explanation": "定位原文可知：A porter."
+        },
+        {
+          "num": 53,
+          "stem": "How long did the trial last?",
+          "options": [
+            "A) Two weeks.",
+            "B) One week.",
+            "C) One month.",
+            "D) Two months."
+          ],
+          "answer": "A",
+          "explanation": "定位原文可知：Two weeks."
+        },
+        {
+          "num": 54,
+          "stem": "Why did colleagues object to more colors?",
+          "options": [
+            "A) Orange paper was expensive.",
+            "B) Printers could not print new colors.",
+            "C) Passenger numbers would grow.",
+            "D) Passengers would have to remember a complicated code."
+          ],
+          "answer": "D",
+          "explanation": "定位原文可知：Passengers would have to remember a complicated code."
+        },
+        {
+          "num": 55,
+          "stem": "What helped people who cannot easily distinguish colors?",
+          "options": [
+            "A) An extra white timetable.",
+            "B) A louder announcement.",
+            "C) A large printed word identifying temporary notices.",
+            "D) More color categories."
+          ],
+          "answer": "C",
+          "explanation": "定位原文可知：A large printed word identifying temporary notices."
+        }
+      ]
+    }
+  ],
+  "translation": {
+    "directions": "Translate the paragraph from Chinese into English.",
+    "source": "周末，许多居民会到社区活动室参加读书会。有的居民带来已经读完的书，与邻居交换。活动室还为儿童设置了阅读角，让孩子们能够自由挑选感兴趣的读物。",
+    "highModel": "At weekends, many residents attend a reading group in the community activity room. Some bring books they have finished reading and exchange them with their neighbors. The room also has a reading corner for children, where they can choose books that interest them.",
+    "basicModel": "Many people go to the community room for a reading group at weekends. Some bring books they have already read to swap with their neighbors. Children can pick books they like in the reading corner.",
+    "notes": [
+      [
+        "社区活动室",
+        "community activity room"
+      ],
+      [
+        "与邻居交换",
+        "exchange them with their neighbors"
+      ]
+    ]
+  }
+}
